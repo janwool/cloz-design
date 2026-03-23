@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloz Design — Log In or Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ──────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #FAF9F7;
+  --bg-warm: #F5F2EE;
+  --bg-deep: #EDEAE5;
+  --surface: #FFFFFF;
+  --dark: #1A1816;
+  --dark-soft: #2C2926;
+  --text: #1A1816;
+  --text-secondary: #6B6560;
+  --text-muted: #9C9690;
+  --accent: #B85C38;
+  --accent-hover: #9A4A2A;
+  --accent-light: #FBF3EE;
+  --success: #2D7A5F;
+  --border: #E5E2DE;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+.auth-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Brand Panel (Left) ─────────────────────────────────── */
+.brand-panel {
+  width: 45%;
+  background: var(--dark);
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 48px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Decorative grid pattern */
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Diagonal decorative lines */
+.brand-panel::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 140%;
+  height: 200%;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 80px,
+      rgba(184,92,56,0.04) 80px,
+      rgba(184,92,56,0.04) 81px
+    );
+  pointer-events: none;
+}
+
+.brand-logo {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 26px;
+  color: #fff;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand-logo-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 2px;
+  vertical-align: baseline;
+  position: relative;
+  top: -1px;
+}
+
+.brand-quote {
+  position: relative;
+  z-index: 1;
+  max-width: 380px;
+}
+
+.brand-quote blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: -0.01em;
+}
+
+.brand-quote .quote-attribution {
+  margin-top: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brand-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-footer-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-footer-avatars {
+  display: flex;
+}
+
+.brand-footer-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--dark);
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.brand-footer-avatar:first-child {
+  margin-left: 0;
+}
+
+.brand-footer-avatar.av-1 { background: #B85C38; }
+.brand-footer-avatar.av-2 { background: #2D7A5F; }
+.brand-footer-avatar.av-3 { background: #5C6BC0; }
+.brand-footer-avatar.av-4 { background: #8D6E63; }
+
+.brand-footer-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.4;
+}
+
+.brand-footer-text strong {
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+}
+
+/* ── Form Panel (Right) ─────────────────────────────────── */
+.form-panel {
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  background: var(--bg);
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+}
+
+/* ── Auth Form Card ─────────────────────────────────────── */
+.auth-form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  pointer-events: none;
+}
+
+.auth-form.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.form-subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+/* ── OAuth Buttons ──────────────────────────────────────── */
+.oauth-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.oauth-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.oauth-btn:hover {
+  border-color: #ccc;
+  background: var(--bg-warm);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.oauth-btn:active {
+  transform: scale(0.985);
+}
+
+.oauth-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Form Fields ────────────────────────────────────────── */
+.field {
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fieldSlideUp 0.4s ease forwards;
+}
+
+.field:nth-child(1) { animation-delay: 0.05s; }
+.field:nth-child(2) { animation-delay: 0.1s; }
+.field:nth-child(3) { animation-delay: 0.15s; }
+.field:nth-child(4) { animation-delay: 0.2s; }
+.field:nth-child(5) { animation-delay: 0.25s; }
+.field:nth-child(6) { animation-delay: 0.3s; }
+.field:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes fieldSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 44px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(184,92,56,0.1);
+}
+
+.input-wrap .toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.input-wrap .toggle-password:hover {
+  color: var(--text-secondary);
+}
+
+.input-wrap .toggle-password svg {
+  width: 18px;
+  height: 18px;
+}
+
+.input-wrap input[type="password"] + .toggle-password .icon-eye-off,
+.input-wrap input[type="text"] + .toggle-password .icon-eye {
+  display: none;
+}
+
+/* ── Password Strength ──────────────────────────────────── */
+.password-strength {
+  margin-top: 10px;
+}
+
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  height: 3px;
+}
+
+.strength-bar .segment {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+
+.strength-bar.strength-1 .segment:nth-child(1) { background: #D94F4F; }
+
+.strength-bar.strength-2 .segment:nth-child(1),
+.strength-bar.strength-2 .segment:nth-child(2) { background: #D4910A; }
+
+.strength-bar.strength-3 .segment:nth-child(1),
+.strength-bar.strength-3 .segment:nth-child(2),
+.strength-bar.strength-3 .segment:nth-child(3) { background: #D4910A; }
+
+.strength-bar.strength-4 .segment:nth-child(1),
+.strength-bar.strength-4 .segment:nth-child(2),
+.strength-bar.strength-4 .segment:nth-child(3),
+.strength-bar.strength-4 .segment:nth-child(4) { background: var(--success); }
+
+.strength-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  transition: color 0.3s;
+}
+
+.strength-label.weak { color: #D94F4F; }
+.strength-label.medium { color: #D4910A; }
+.strength-label.strong { color: var(--success); }
+
+.password-hints {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.password-hints span {
+  display: block;
+  transition: color 0.2s;
+}
+
+.password-hints span.met {
+  color: var(--success);
+}
+
+.password-hints span::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+/* ── Checkbox Row ───────────────────────────────────────── */
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.checkbox-wrap input[type="checkbox"] {
+  display: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.checkmark svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s, transform 0.15s;
+  color: #fff;
+}
+
+.checkbox-wrap input:checked + .checkmark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-wrap input:checked + .checkmark svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.forgot-link {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Terms checkbox on register */
+.terms-wrap {
+  margin-bottom: 22px;
+}
+
+.terms-wrap .checkbox-wrap {
+  font-size: 13px;
+  align-items: flex-start;
+}
+
+.terms-wrap .checkmark {
+  margin-top: 1px;
+}
+
+.terms-wrap a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(184,92,56,0.3);
+  text-underline-offset: 2px;
+}
+
+.terms-wrap a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ── Submit Button ──────────────────────────────────────── */
+.btn-submit {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+
+.btn-submit:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(184,92,56,0.2);
+}
+
+.btn-submit:active {
+  transform: scale(0.985);
+}
+
+/* ── Footer Link ────────────────────────────────────────── */
+.form-footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.form-footer a {
+  font-weight: 500;
+}
+
+/* ── Mobile Logo (hidden on desktop) ────────────────────── */
+.mobile-logo {
+  display: none;
+  margin-bottom: 32px;
+}
+
+.mobile-logo .brand-logo-text {
+  color: var(--text);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .brand-panel {
+    display: none;
+  }
+
+  .form-panel {
+    width: 100%;
+    padding: 32px 24px;
+    min-height: 100vh;
+  }
+
+  .form-container {
+    max-width: 440px;
+  }
+
+  .mobile-logo {
+    display: block;
+  }
+
+  .form-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .oauth-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-panel {
+    padding: 24px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <!-- ═══ Brand Panel (Left) ═══ -->
+  <aside class="brand-panel">
+    <div class="brand-logo">
+      <span class="brand-logo-text">Cloz<span class="brand-logo-dot"></span></span>
+    </div>
+
+    <div class="brand-quote">
+      <blockquote>"Fashion is the armour to survive the reality of everyday life — now you can craft it in three dimensions."</blockquote>
+      <p class="quote-attribution">Inspired by Bill Cunningham</p>
+    </div>
+
+    <div class="brand-footer">
+      <div class="brand-footer-stat">
+        <div class="brand-footer-avatars">
+          <div class="brand-footer-avatar av-1">A</div>
+          <div class="brand-footer-avatar av-2">M</div>
+          <div class="brand-footer-avatar av-3">J</div>
+          <div class="brand-footer-avatar av-4">+</div>
+        </div>
+        <div class="brand-footer-text">
+          Trusted by <strong>12,000+ designers</strong><br>across 80 countries
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ Form Panel (Right) ═══ -->
+  <main class="form-panel">
+    <div class="form-container">
+
+      <!-- Mobile-only logo -->
+      <div class="mobile-logo">
+        <span class="brand-logo-text">Cloz<span class="brand-logo-dot"></span></span>
+      </div>
+
+      <!-- ─── Login Form ─── -->
+      <form class="auth-form active" id="loginForm" autocomplete="on" novalidate>
+        <h1 class="form-title">Welcome back</h1>
+        <p class="form-subtitle">Log in to your account</p>
+
+        <div class="oauth-row">
+          <button type="button" class="oauth-btn" aria-label="Continue with Google">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button type="button" class="oauth-btn" aria-label="Continue with Apple">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.51-3.23 0-1.44.64-2.2.45-3.06-.4C3.79 16.17 4.36 9.53 8.7 9.26c1.23.07 2.09.72 2.81.75.99-.2 1.94-.78 3-.66 1.27.14 2.23.68 2.84 1.63-2.6 1.55-1.98 4.97.44 5.93-.52 1.38-1.2 2.74-2.74 3.38zM12.03 9.2C11.88 7.16 13.5 5.5 15.4 5.35c.27 2.34-2.12 4.1-3.37 3.85z"/>
+            </svg>
+            Continue with Apple
+          </button>
+        </div>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <div class="input-wrap">
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="loginPassword">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row-between field">
+          <label class="checkbox-wrap">
+            <input type="checkbox" name="remember">
+            <span class="checkmark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit">Log in</button>
+
+        <p class="form-footer">Don't have an account? <a href="#register" class="switch-auth" data-target="register">Sign up</a></p>
+      </form>
+
+      <!-- ─── Register Form ─── -->
+      <form class="auth-form" id="registerForm" autocomplete="on" novalidate>
+        <h1 class="form-title">Create your account</h1>
+        <p class="form-subtitle">Start designing in 3D for free</p>
+
+        <div class="oauth-row">
+          <button type="button" class="oauth-btn" aria-label="Continue with Google">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button type="button" class="oauth-btn" aria-label="Continue with Apple">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.51-3.23 0-1.44.64-2.2.45-3.06-.4C3.79 16.17 4.36 9.53 8.7 9.26c1.23.07 2.09.72 2.81.75.99-.2 1.94-.78 3-.66 1.27.14 2.23.68 2.84 1.63-2.6 1.55-1.98 4.97.44 5.93-.52 1.38-1.2 2.74-2.74 3.38zM12.03 9.2C11.88 7.16 13.5 5.5 15.4 5.35c.27 2.34-2.12 4.1-3.37 3.85z"/>
+            </svg>
+            Continue with Apple
+          </button>
+        </div>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="field">
+          <label for="regName">Full name</label>
+          <div class="input-wrap">
+            <input type="text" id="regName" name="name" placeholder="Your full name" autocomplete="name" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Email address</label>
+          <div class="input-wrap">
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="regPassword" name="password" placeholder="Create a password" autocomplete="new-password" required>
+            <button type="button" class="toggle-password" aria-label="Toggle password visibility" data-target="regPassword">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <div class="password-strength" id="passwordStrength">
+            <div class="strength-bar" id="strengthBar">
+              <div class="segment"></div>
+              <div class="segment"></div>
+              <div class="segment"></div>
+              <div class="segment"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel"></div>
+          </div>
+          <div class="password-hints" id="passwordHints">
+            <span data-rule="length">At least 8 characters</span>
+            <span data-rule="number">Contains a number</span>
+            <span data-rule="special">Contains a special character</span>
+          </div>
+        </div>
+
+        <div class="terms-wrap field">
+          <label class="checkbox-wrap">
+            <input type="checkbox" name="terms" id="termsCheck" required>
+            <span class="checkmark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Create account</button>
+
+        <p class="form-footer">Already have an account? <a href="#" class="switch-auth" data-target="login">Log in</a></p>
+      </form>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ── Elements ──────────────────────────────────────────
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const switchLinks = document.querySelectorAll('.switch-auth');
+  const toggleBtns = document.querySelectorAll('.toggle-password');
+  const regPassword = document.getElementById('regPassword');
+  const strengthBar = document.getElementById('strengthBar');
+  const strengthLabel = document.getElementById('strengthLabel');
+  const hintSpans = document.querySelectorAll('#passwordHints span');
+
+  // ── Form Switching ────────────────────────────────────
+  function showForm(target) {
+    if (target === 'register') {
+      loginForm.classList.remove('active');
+      registerForm.classList.add('active');
+      replayFieldAnimations(registerForm);
+    } else {
+      registerForm.classList.remove('active');
+      loginForm.classList.add('active');
+      replayFieldAnimations(loginForm);
+    }
+  }
+
+  function replayFieldAnimations(form) {
+    var fields = form.querySelectorAll('.field');
+    fields.forEach(function(field) {
+      field.style.animation = 'none';
+      field.offsetHeight; // trigger reflow
+      field.style.animation = '';
+    });
+  }
+
+  // Hash-based routing
+  function handleHash() {
+    var hash = window.location.hash.replace('#', '');
+    showForm(hash === 'register' ? 'register' : 'login');
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  handleHash(); // initial check
+
+  // Click-based switching
+  switchLinks.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = this.getAttribute('data-target');
+      if (target === 'register') {
+        window.location.hash = 'register';
+      } else {
+        history.pushState(null, '', window.location.pathname);
+        showForm('login');
+      }
+    });
+  });
+
+  // ── Password Visibility Toggle ────────────────────────
+  toggleBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = this.getAttribute('data-target');
+      var input = document.getElementById(targetId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    });
+  });
+
+  // ── Password Strength Meter ───────────────────────────
+  function evaluateStrength(password) {
+    var score = 0;
+    var checks = {
+      length: password.length >= 8,
+      number: /\d/.test(password),
+      special: /[^A-Za-z0-9]/.test(password)
+    };
+
+    if (checks.length) score++;
+    if (checks.number) score++;
+    if (checks.special) score++;
+    if (password.length >= 12) score++;
+
+    return { score: score, checks: checks };
+  }
+
+  if (regPassword) {
+    regPassword.addEventListener('input', function() {
+      var val = this.value;
+      var result = evaluateStrength(val);
+      var score = result.score;
+      var checks = result.checks;
+
+      // Update strength bar
+      strengthBar.className = 'strength-bar';
+      if (val.length > 0) {
+        strengthBar.classList.add('strength-' + score);
+      }
+
+      // Update label
+      strengthLabel.className = 'strength-label';
+      if (val.length === 0) {
+        strengthLabel.textContent = '';
+      } else if (score <= 1) {
+        strengthLabel.textContent = 'Weak password';
+        strengthLabel.classList.add('weak');
+      } else if (score <= 3) {
+        strengthLabel.textContent = 'Medium strength';
+        strengthLabel.classList.add('medium');
+      } else {
+        strengthLabel.textContent = 'Strong password';
+        strengthLabel.classList.add('strong');
+      }
+
+      // Update hint spans
+      hintSpans.forEach(function(span) {
+        var rule = span.getAttribute('data-rule');
+        if (checks[rule]) {
+          span.classList.add('met');
+        } else {
+          span.classList.remove('met');
+        }
+      });
+    });
+  }
+
+  // ── Form Submission (prevent default for demo) ────────
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = document.getElementById('loginEmail').value;
+    var password = document.getElementById('loginPassword').value;
+    if (!email || !password) {
+      shakeButton(this.querySelector('.btn-submit'));
+      return;
+    }
+    // Simulate submission
+    var btn = this.querySelector('.btn-submit');
+    btn.textContent = 'Logging in...';
+    btn.disabled = true;
+    setTimeout(function() {
+      btn.textContent = 'Log in';
+      btn.disabled = false;
+    }, 2000);
+  });
+
+  registerForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('regName').value;
+    var email = document.getElementById('regEmail').value;
+    var password = document.getElementById('regPassword').value;
+    var terms = document.getElementById('termsCheck').checked;
+    if (!name || !email || !password || !terms) {
+      shakeButton(this.querySelector('.btn-submit'));
+      return;
+    }
+    // Simulate submission
+    var btn = this.querySelector('.btn-submit');
+    btn.textContent = 'Creating account...';
+    btn.disabled = true;
+    setTimeout(function() {
+      btn.textContent = 'Create account';
+      btn.disabled = false;
+    }, 2000);
+  });
+
+  function shakeButton(btn) {
+    btn.style.animation = 'shake 0.4s ease';
+    btn.addEventListener('animationend', function() {
+      btn.style.animation = '';
+    }, { once: true });
+  }
+
+  // Add shake keyframes dynamically
+  var style = document.createElement('style');
+  style.textContent = '@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}';
+  document.head.appendChild(style);
+
+})();
+</script>
+</body>
+</html>

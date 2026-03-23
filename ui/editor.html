@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloz Design — Pattern Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & TOKENS ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Modern Bright Color Palette */
+  --bg: #F8FAFC;
+  --bg-warm: #F1F5F9;
+  --bg-deep: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFBFC;
+  --dark: #0F172A;
+  --dark-soft: #1E293B;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --accent: #0EA5E9;
+  --accent-hover: #0284C7;
+  --accent-light: #E0F2FE;
+  --accent-glow: rgba(14, 165, 233, 0.15);
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --toolbar-h: 64px;
+  --statusbar-h: 32px;
+  --palette-w: 56px;
+  --props-w: 300px;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input[type="range"] { -webkit-appearance: none; appearance: none; }
+
+/* ===== LAYOUT GRID ===== */
+.app {
+  display: grid;
+  grid-template-rows: var(--toolbar-h) 1fr var(--statusbar-h);
+  grid-template-columns: 1fr;
+  height: 100vh;
+  width: 100vw;
+}
+
+.main-area {
+  display: grid;
+  grid-template-columns: var(--palette-w) 1fr 1fr var(--props-w);
+  min-height: 0;
+}
+
+/* ===== TOP TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--toolbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  z-index: 100;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  transition: background .15s, color .15s;
+  color: var(--text-secondary);
+}
+.btn-icon:hover { background: var(--bg-warm); color: var(--text); }
+.btn-icon svg { width: 18px; height: 18px; }
+
+.btn-back svg { width: 20px; height: 20px; }
+
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: text;
+  transition: background .15s;
+}
+.project-name:hover { background: var(--bg-warm); }
+.project-name svg { width: 13px; height: 13px; color: var(--text-muted); flex-shrink: 0; }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--success);
+  background: #E8F5EE;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.status-pill svg { width: 12px; height: 12px; }
+
+.zoom-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.zoom-dropdown:hover { border-color: var(--text-muted); }
+.zoom-dropdown svg { width: 12px; height: 12px; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color .15s, background .15s;
+}
+.btn-outline:hover { border-color: var(--text-muted); background: var(--bg-warm); }
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  transition: background .15s;
+}
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-accent svg { width: 14px; height: 14px; }
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-light), #E8D5C8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 2px solid var(--border-light);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.avatar:hover { border-color: var(--accent); }
+
+/* ===== LEFT TOOL PALETTE ===== */
+.tool-palette {
+  width: var(--palette-w);
+  background: #242220;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 2px;
+  z-index: 50;
+}
+
+.tool-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A09A94;
+  transition: background .15s, color .15s;
+}
+.tool-btn:hover { background: #3A3735; color: #E0DBD5; }
+.tool-btn.active { background: var(--accent); color: #fff; }
+.tool-btn svg { width: 18px; height: 18px; }
+
+.tool-sep {
+  width: 24px;
+  height: 1px;
+  background: #3A3735;
+  margin: 6px 0;
+}
+
+/* Tooltip */
+.tool-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--dark);
+  color: #E0DBD5;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 200;
+}
+.tool-btn:hover::after { opacity: 1; }
+
+/* ===== 2D PATTERN PANEL ===== */
+.panel-2d {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.panel-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.panel-ctrl-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background .15s, color .15s;
+}
+.panel-ctrl-btn:hover { background: var(--bg-warm); color: var(--text-secondary); }
+.panel-ctrl-btn svg { width: 14px; height: 14px; }
+
+.canvas-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: radial-gradient(circle, #DDD 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Pattern pieces */
+.pattern-pieces {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pieces-layout {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  align-items: end;
+}
+
+.piece {
+  position: relative;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.piece:hover { filter: brightness(0.97); }
+
+.piece-label {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.anchor {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--surface);
+  border: 1.5px solid #B8A898;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Front piece */
+.piece-front {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.piece-front .piece-shape {
+  width: 140px;
+  height: 180px;
+  background: linear-gradient(160deg, #F0D5C0, #E8C4AE);
+  border: 2px dashed #B8A898;
+  border-radius: 4px 4px 2px 2px;
+  position: relative;
+  clip-path: polygon(8% 0%, 35% 0%, 38% 3%, 62% 3%, 65% 0%, 92% 0%, 100% 8%, 100% 100%, 0% 100%, 0% 8%);
+}
+
+.piece-front.selected .piece-shape {
+  border-color: transparent;
+  box-shadow: none;
+}
+.piece-front.selected::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #4A90D9;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Geometric print on front piece */
+.front-print {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  pointer-events: none;
+}
+
+.print-diamond {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--accent);
+  transform: rotate(45deg);
+  top: 11px;
+  left: 11px;
+  opacity: 0.7;
+}
+
+.print-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  top: 15px;
+  left: 15px;
+  opacity: 0.5;
+}
+
+.print-line-h {
+  position: absolute;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  top: 24px;
+  left: 5px;
+  opacity: 0.3;
+}
+
+.print-line-v {
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: var(--accent);
+  top: 5px;
+  left: 24px;
+  opacity: 0.3;
+}
+
+/* Back piece */
+.piece-back .piece-shape {
+  width: 140px;
+  height: 180px;
+  background: linear-gradient(160deg, #F0D5C0, #E8C4AE);
+  border: 2px dashed #B8A898;
+  border-radius: 4px 4px 2px 2px;
+  position: relative;
+  clip-path: polygon(8% 0%, 38% 0%, 42% 1.5%, 58% 1.5%, 62% 0%, 92% 0%, 100% 8%, 100% 100%, 0% 100%, 0% 8%);
+}
+
+/* Sleeve pieces */
+.piece-sleeve {
+  grid-row: 1;
+}
+
+.piece-sleeve .piece-shape {
+  width: 70px;
+  height: 100px;
+  background: linear-gradient(160deg, #F0D5C0, #E8C4AE);
+  border: 2px dashed #B8A898;
+  border-radius: 3px;
+  clip-path: polygon(0% 0%, 100% 12%, 100% 100%, 10% 100%);
+}
+
+.piece-sleeve.mirrored .piece-shape {
+  clip-path: polygon(0% 12%, 100% 0%, 90% 100%, 0% 100%);
+}
+
+/* ===== 3D PREVIEW PANEL ===== */
+.panel-3d {
+  display: flex;
+  flex-direction: column;
+  background: var(--dark);
+  min-height: 0;
+}
+
+.panel-header-dark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 14px;
+  border-bottom: 1px solid #2E2B28;
+  flex-shrink: 0;
+}
+
+.panel-title-dark {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #7A756F;
+}
+
+.view-modes {
+  display: flex;
+  gap: 2px;
+}
+
+.view-btn {
+  font-size: 10px;
+  font-weight: 500;
+  color: #7A756F;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: background .15s, color .15s;
+}
+.view-btn:hover { background: #2E2B28; color: #A09A94; }
+.view-btn.active { background: #353230; color: #D4CFC8; }
+
+.viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Perspective floor grid */
+.floor-grid {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 200px;
+  background:
+    linear-gradient(to bottom, transparent 60%, rgba(26,24,22,0.95)),
+    repeating-linear-gradient(90deg, rgba(100,95,88,0.08) 0px, rgba(100,95,88,0.08) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(0deg, rgba(100,95,88,0.08) 0px, rgba(100,95,88,0.08) 1px, transparent 1px, transparent 40px);
+  transform: translateX(-50%) perspective(400px) rotateX(60deg);
+  transform-origin: bottom center;
+}
+
+/* CSS 3D T-shirt */
+.tshirt-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+}
+
+.tshirt-body {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  background: linear-gradient(135deg, #F2DAC6 0%, #E6C5AB 40%, #D4AE94 100%);
+  border-radius: 6px 6px 4px 4px;
+  clip-path: polygon(15% 0%, 30% 0%, 33% 8%, 67% 8%, 70% 0%, 85% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+  box-shadow:
+    4px 8px 24px rgba(0,0,0,0.4),
+    inset -30px 0 40px rgba(0,0,0,0.06),
+    inset 20px 10px 30px rgba(255,255,255,0.08);
+}
+
+.tshirt-sleeve-l {
+  position: absolute;
+  width: 55px;
+  height: 70px;
+  background: linear-gradient(135deg, #F2DAC6 0%, #DFC0A6 100%);
+  top: 4px;
+  left: -38px;
+  clip-path: polygon(100% 0%, 100% 30%, 70% 100%, 0% 100%, 30% 0%);
+  box-shadow: inset 5px 0 15px rgba(255,255,255,0.1);
+}
+
+.tshirt-sleeve-r {
+  position: absolute;
+  width: 55px;
+  height: 70px;
+  background: linear-gradient(135deg, #E6C5AB 0%, #D0A98D 100%);
+  top: 4px;
+  right: -38px;
+  clip-path: polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%, 0% 30%);
+  box-shadow: inset -5px 0 15px rgba(0,0,0,0.08);
+}
+
+.tshirt-neckline {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 20px;
+  background: radial-gradient(ellipse at center top, #1A1816 0%, #1A1816 60%, transparent 61%);
+  border-radius: 0 0 50% 50%;
+  opacity: 0.7;
+}
+
+/* Print on 3D tshirt */
+.tshirt-print {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+}
+
+.tshirt-print .print-diamond {
+  width: 32px;
+  height: 32px;
+  border-color: var(--accent);
+  top: 14px;
+  left: 14px;
+  opacity: 0.5;
+}
+
+.tshirt-print .print-circle {
+  width: 24px;
+  height: 24px;
+  border-color: var(--accent);
+  top: 18px;
+  left: 18px;
+  opacity: 0.35;
+}
+
+/* Shadow under garment */
+.tshirt-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.25) 0%, transparent 70%);
+}
+
+/* Rotation gizmo */
+.gizmo {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid #3A3735;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gizmo-inner {
+  width: 6px;
+  height: 6px;
+  background: #7A756F;
+  border-radius: 50%;
+}
+
+.gizmo-label {
+  position: absolute;
+  font-size: 8px;
+  font-weight: 600;
+  color: #5A5550;
+  letter-spacing: 0.5px;
+}
+.gizmo-n { top: 4px; left: 50%; transform: translateX(-50%); }
+.gizmo-s { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.gizmo-e { right: 5px; top: 50%; transform: translateY(-50%); }
+.gizmo-w { left: 5px; top: 50%; transform: translateY(-50%); }
+
+/* Material chip */
+.material-chip {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #7A756F;
+  background: #2A2725;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid #3A3735;
+  letter-spacing: 0.3px;
+}
+
+/* ===== RIGHT PROPERTIES PANEL ===== */
+.props-panel {
+  width: var(--props-w);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.props-panel::-webkit-scrollbar { width: 4px; }
+.props-panel::-webkit-scrollbar-track { background: transparent; }
+.props-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.prop-section {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.prop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .12s;
+}
+.prop-header:hover { background: var(--bg-warm); }
+
+.prop-header-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.prop-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform .25s;
+}
+.prop-section.collapsed .prop-chevron { transform: rotate(-90deg); }
+
+.prop-body {
+  padding: 0 16px 16px;
+  overflow: hidden;
+  transition: max-height .3s ease, padding .3s ease, opacity .25s ease;
+  max-height: 500px;
+  opacity: 1;
+}
+.prop-section.collapsed .prop-body {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+/* Fabric section */
+.fabric-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fabric-swatch-lg {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.fabric-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fabric-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.fabric-weight {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.btn-outline-sm {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  text-align: center;
+  transition: border-color .15s, background .15s;
+  margin-top: 10px;
+}
+.btn-outline-sm:hover { border-color: var(--text-muted); background: var(--bg-warm); }
+
+.fabric-swatches {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fabric-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color .15s, transform .1s;
+  flex-shrink: 0;
+}
+.fabric-swatch:hover { transform: scale(1.1); }
+.fabric-swatch.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+.fabric-swatch.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translate(-50%, -60%) rotate(-45deg);
+}
+
+/* Colors section */
+.color-base {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.color-swatch-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.color-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.color-hex {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  margin-left: auto;
+}
+
+.color-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.color-preset {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color .15s, transform .1s;
+}
+.color-preset:hover { transform: scale(1.08); }
+.color-preset.selected { border-color: var(--accent); }
+
+.btn-custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 6px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color .15s, color .15s;
+}
+.btn-custom-color:hover { border-color: var(--text-muted); color: var(--text-secondary); }
+
+/* Print section */
+.print-thumb {
+  width: 100%;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-warm);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.print-thumb-design {
+  width: 30px;
+  height: 30px;
+  position: relative;
+}
+
+.print-thumb-design .td-diamond {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  transform: rotate(45deg);
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  opacity: 0.6;
+}
+
+.print-thumb-design .td-circle {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  opacity: 0.4;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.slider-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.slider-value {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+.slider-track {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-deep);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  transition: transform .1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* ===== BOTTOM STATUS BAR ===== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--statusbar-h);
+  padding: 0 16px;
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* Logo */
+.logo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+  display: none;
+}
+.logo-dot {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== TOP TOOLBAR ===== -->
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <button class="btn-icon btn-back" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="toolbar-sep"></div>
+      <div class="project-name" contenteditable="false">
+        Summer Collection Tee
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+      </div>
+      <span class="status-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Auto-saved
+      </span>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn-icon" title="Undo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button class="btn-icon" title="Redo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+      </button>
+      <div class="toolbar-sep"></div>
+      <button class="zoom-dropdown" id="zoomDropdown">
+        100%
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        Share
+      </button>
+      <button class="btn-accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <div class="avatar">JD</div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN EDITOR AREA ===== -->
+  <div class="main-area">
+    <!-- Tool Palette -->
+    <aside class="tool-palette">
+      <button class="tool-btn active" data-tip="Select / Move" data-tool="select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Pen / Draw" data-tool="pen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Text" data-tool="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Shape" data-tool="shape">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Upload Image" data-tool="image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Color Picker" data-tool="picker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><circle cx="17.5" cy="6.5" r="3.5"/></svg>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" data-tip="Measure" data-tool="ruler">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+      </button>
+      <button class="tool-btn" data-tip="Pan / Hand" data-tool="hand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v1"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+      </button>
+    </aside>
+
+    <!-- 2D Pattern Panel -->
+    <section class="panel-2d">
+      <div class="panel-header">
+        <span class="panel-title">Pattern Editor</span>
+        <div class="panel-controls">
+          <button class="panel-ctrl-btn" title="Fit to view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+          <button class="panel-ctrl-btn" title="Zoom in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button class="panel-ctrl-btn" title="Zoom out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="canvas-area">
+        <div class="pattern-pieces">
+          <div class="pieces-layout">
+            <!-- Left Sleeve -->
+            <div class="piece piece-sleeve" data-piece="l-sleeve" style="grid-column:1;grid-row:1;align-self:end;">
+              <div class="piece-shape"></div>
+              <span class="piece-label">L.Sleeve</span>
+              <span class="anchor" style="top:0;left:0"></span>
+              <span class="anchor" style="top:0;right:-3px"></span>
+              <span class="anchor" style="bottom:-3px;left:7px"></span>
+              <span class="anchor" style="bottom:-3px;right:-3px"></span>
+            </div>
+            <!-- Front piece -->
+            <div class="piece piece-front selected" data-piece="front" style="grid-column:2;grid-row:1;">
+              <div class="piece-shape">
+                <div class="front-print">
+                  <div class="print-diamond"></div>
+                  <div class="print-circle"></div>
+                  <div class="print-line-h"></div>
+                  <div class="print-line-v"></div>
+                </div>
+              </div>
+              <span class="piece-label">Front</span>
+              <span class="anchor" style="top:-3px;left:-3px"></span>
+              <span class="anchor" style="top:-3px;right:-3px"></span>
+              <span class="anchor" style="bottom:-3px;left:-3px"></span>
+              <span class="anchor" style="bottom:-3px;right:-3px"></span>
+              <span class="anchor" style="top:-3px;left:50%"></span>
+              <span class="anchor" style="bottom:-3px;left:50%"></span>
+            </div>
+            <!-- Right Sleeve -->
+            <div class="piece piece-sleeve mirrored" data-piece="r-sleeve" style="grid-column:3;grid-row:1;align-self:end;">
+              <div class="piece-shape"></div>
+              <span class="piece-label">R.Sleeve</span>
+              <span class="anchor" style="top:0;left:0"></span>
+              <span class="anchor" style="top:0;right:-3px"></span>
+              <span class="anchor" style="bottom:-3px;left:-3px"></span>
+              <span class="anchor" style="bottom:-3px;right:7px"></span>
+            </div>
+            <!-- Back piece -->
+            <div class="piece piece-back" data-piece="back" style="grid-column:2;grid-row:2;">
+              <div class="piece-shape"></div>
+              <span class="piece-label">Back</span>
+              <span class="anchor" style="top:-3px;left:-3px"></span>
+              <span class="anchor" style="top:-3px;right:-3px"></span>
+              <span class="anchor" style="bottom:-3px;left:-3px"></span>
+              <span class="anchor" style="bottom:-3px;right:-3px"></span>
+              <span class="anchor" style="top:-3px;left:50%"></span>
+              <span class="anchor" style="bottom:-3px;left:50%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Preview Panel -->
+    <section class="panel-3d">
+      <div class="panel-header-dark">
+        <span class="panel-title-dark">3D Preview</span>
+        <div class="view-modes">
+          <button class="view-btn active" data-view="front">Front</button>
+          <button class="view-btn" data-view="back">Back</button>
+          <button class="view-btn" data-view="side">Side</button>
+          <button class="view-btn" data-view="360">360&deg;</button>
+        </div>
+      </div>
+      <div class="viewport">
+        <div class="floor-grid"></div>
+        <div class="tshirt-3d">
+          <div class="tshirt-shadow"></div>
+          <div class="tshirt-sleeve-l"></div>
+          <div class="tshirt-sleeve-r"></div>
+          <div class="tshirt-body">
+            <div class="tshirt-neckline"></div>
+            <div class="tshirt-print">
+              <div class="print-diamond"></div>
+              <div class="print-circle"></div>
+            </div>
+          </div>
+        </div>
+        <div class="gizmo">
+          <span class="gizmo-label gizmo-n">N</span>
+          <span class="gizmo-label gizmo-s">S</span>
+          <span class="gizmo-label gizmo-e">E</span>
+          <span class="gizmo-label gizmo-w">W</span>
+          <div class="gizmo-inner"></div>
+        </div>
+        <div class="material-chip">Cotton &middot; 180gsm</div>
+      </div>
+    </section>
+
+    <!-- Right Properties Panel -->
+    <aside class="props-panel">
+      <!-- Fabric -->
+      <div class="prop-section" data-section="fabric">
+        <div class="prop-header">
+          <span class="prop-header-title">Fabric</span>
+          <svg class="prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prop-body">
+          <div class="fabric-current">
+            <div class="fabric-swatch-lg" style="background: linear-gradient(135deg, #F0D5C0, #E2C0A8);"></div>
+            <div class="fabric-info">
+              <div class="fabric-name">Premium Cotton</div>
+              <div class="fabric-weight">180 gsm</div>
+            </div>
+          </div>
+          <button class="btn-outline-sm">Change Fabric</button>
+          <div class="fabric-swatches">
+            <div class="fabric-swatch selected" style="background: #F0D5C0;" data-fabric="cotton" title="Cotton"></div>
+            <div class="fabric-swatch" style="background: #5B7FA5;" data-fabric="denim" title="Denim"></div>
+            <div class="fabric-swatch" style="background: #F5F0EB;" data-fabric="silk" title="Silk"></div>
+            <div class="fabric-swatch" style="background: #8B6B4A;" data-fabric="leather" title="Leather"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div class="prop-section" data-section="colors">
+        <div class="prop-header">
+          <span class="prop-header-title">Colors</span>
+          <svg class="prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prop-body">
+          <div class="color-base">
+            <div class="color-swatch-circle" style="background: #F0D5C0;"></div>
+            <span class="color-label">Base Color</span>
+            <span class="color-hex">#F0D5C0</span>
+          </div>
+          <div class="color-presets">
+            <div class="color-preset selected" style="background: #F5EDE4;" title="Cream" data-color="#F5EDE4"></div>
+            <div class="color-preset" style="background: #C4734F;" title="Terracotta" data-color="#C4734F"></div>
+            <div class="color-preset" style="background: #8FA68A;" title="Sage" data-color="#8FA68A"></div>
+            <div class="color-preset" style="background: #4A4744;" title="Charcoal" data-color="#4A4744"></div>
+            <div class="color-preset" style="background: #3B4F6B;" title="Navy" data-color="#3B4F6B"></div>
+            <div class="color-preset" style="background: #C9A0A0;" title="Dusty Rose" data-color="#C9A0A0"></div>
+            <div class="color-preset" style="background: #6B7A52;" title="Olive" data-color="#6B7A52"></div>
+            <div class="color-preset" style="background: #D4C4A8;" title="Sand" data-color="#D4C4A8"></div>
+          </div>
+          <button class="btn-custom-color">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Custom
+          </button>
+        </div>
+      </div>
+
+      <!-- Print / Pattern -->
+      <div class="prop-section" data-section="print">
+        <div class="prop-header">
+          <span class="prop-header-title">Print / Pattern</span>
+          <svg class="prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prop-body">
+          <div class="print-thumb">
+            <div class="print-thumb-design">
+              <div class="td-diamond"></div>
+              <div class="td-circle"></div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Scale</span>
+            <span class="slider-value" id="scaleVal">100%</span>
+          </div>
+          <div class="slider-track">
+            <input type="range" min="10" max="200" value="100" id="scaleSlider">
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Rotation</span>
+            <span class="slider-value" id="rotVal">0&deg;</span>
+          </div>
+          <div class="slider-track">
+            <input type="range" min="0" max="360" value="0" id="rotSlider">
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Opacity</span>
+            <span class="slider-value" id="opacVal">100%</span>
+          </div>
+          <div class="slider-track">
+            <input type="range" min="0" max="100" value="100" id="opacSlider">
+          </div>
+
+          <button class="btn-outline-sm" style="margin-top:4px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-1px;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Details (collapsed) -->
+      <div class="prop-section collapsed" data-section="details">
+        <div class="prop-header">
+          <span class="prop-header-title">Buttons, Zippers &amp; Trim</span>
+          <svg class="prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prop-body">
+          <p style="font-size:12px;color:var(--text-muted);">No details added yet. Click to add buttons, zippers, or decorative trim to your garment.</p>
+          <button class="btn-outline-sm" style="margin-top:8px;">Add Detail</button>
+        </div>
+      </div>
+
+      <!-- Export (collapsed) -->
+      <div class="prop-section collapsed" data-section="export">
+        <div class="prop-header">
+          <span class="prop-header-title">Quick Export</span>
+          <svg class="prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="prop-body">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Export your design as SVG, PDF, or DXF for production cutting.</p>
+          <button class="btn-accent" style="width:100%;justify-content:center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Files
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== BOTTOM STATUS BAR ===== -->
+  <footer class="status-bar">
+    <span>T-Shirt Template &middot; Size M &middot; 4 pieces</span>
+    <div class="status-right">
+      <span><span class="status-dot"></span>Last saved 2 min ago</span>
+      <span>GPU: WebGL 2.0</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* --- Tool Palette --- */
+  const toolBtns = document.querySelectorAll('.tool-btn');
+  toolBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      toolBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  /* --- Properties Panel Collapse --- */
+  document.querySelectorAll('.prop-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const section = header.closest('.prop-section');
+      section.classList.toggle('collapsed');
+    });
+  });
+
+  /* --- Fabric Swatches --- */
+  const fabricSwatches = document.querySelectorAll('.fabric-swatch');
+  fabricSwatches.forEach(sw => {
+    sw.addEventListener('click', () => {
+      fabricSwatches.forEach(s => s.classList.remove('selected'));
+      sw.classList.add('selected');
+    });
+  });
+
+  /* --- Color Presets --- */
+  const colorPresets = document.querySelectorAll('.color-preset');
+  colorPresets.forEach(cp => {
+    cp.addEventListener('click', () => {
+      colorPresets.forEach(c => c.classList.remove('selected'));
+      cp.classList.add('selected');
+      const hex = cp.getAttribute('data-color');
+      document.querySelector('.color-hex').textContent = hex;
+      document.querySelector('.color-swatch-circle').style.background = hex;
+    });
+  });
+
+  /* --- 3D View Mode Buttons --- */
+  const viewBtns = document.querySelectorAll('.view-btn');
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      viewBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  /* --- Sliders --- */
+  const scaleSlider = document.getElementById('scaleSlider');
+  const scaleVal = document.getElementById('scaleVal');
+  scaleSlider.addEventListener('input', () => {
+    scaleVal.textContent = scaleSlider.value + '%';
+  });
+
+  const rotSlider = document.getElementById('rotSlider');
+  const rotVal = document.getElementById('rotVal');
+  rotSlider.addEventListener('input', () => {
+    rotVal.innerHTML = rotSlider.value + '&deg;';
+  });
+
+  const opacSlider = document.getElementById('opacSlider');
+  const opacVal = document.getElementById('opacVal');
+  opacSlider.addEventListener('input', () => {
+    opacVal.textContent = opacSlider.value + '%';
+  });
+
+  /* --- Pattern Piece Selection --- */
+  const pieces = document.querySelectorAll('.piece');
+  pieces.forEach(piece => {
+    piece.addEventListener('click', () => {
+      pieces.forEach(p => p.classList.remove('selected'));
+      piece.classList.add('selected');
+    });
+  });
+
+  /* --- Project Name Editable --- */
+  const projName = document.querySelector('.project-name');
+  projName.addEventListener('click', (e) => {
+    if (e.target.tagName === 'svg' || e.target.tagName === 'path') return;
+    projName.contentEditable = 'true';
+    projName.focus();
+    const range = document.createRange();
+    const textNode = projName.firstChild;
+    if (textNode && textNode.nodeType === 3) {
+      range.selectNodeContents(projName);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+
+  projName.addEventListener('blur', () => {
+    projName.contentEditable = 'false';
+  });
+
+  projName.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      projName.blur();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

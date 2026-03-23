@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloz Design — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ──────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAF9F7;
+  --bg-warm: #F5F2EE;
+  --bg-deep: #EDEAE5;
+  --surface: #FFFFFF;
+  --dark: #1A1816;
+  --dark-soft: #2C2926;
+  --text: #1A1816;
+  --text-secondary: #6B6560;
+  --text-muted: #9C9690;
+  --accent: #B85C38;
+  --accent-hover: #9A4A2A;
+  --accent-light: #FBF3EE;
+  --accent-glow: rgba(184, 92, 56, 0.12);
+  --success: #2D7A5F;
+  --error: #C43E3E;
+  --warning: #C68A1D;
+  --border: #E5E2DE;
+  --border-light: #F0EDEA;
+  --shadow-sm: 0 1px 3px rgba(26,24,22,0.06);
+  --shadow-md: 0 4px 16px rgba(26,24,22,0.08);
+  --shadow-lg: 0 12px 40px rgba(26,24,22,0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, sans-serif;
+  --sidebar-w: 240px;
+  --topbar-h: 64px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; }
+
+/* ── Sidebar ──────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar-logo {
+  padding: 24px 24px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.sidebar-logo .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-left: 1px;
+  align-self: flex-end;
+  margin-bottom: 5px;
+}
+
+.plan-badge {
+  margin: 16px 24px 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 12px 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  color: var(--text);
+  background: var(--bg-warm);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  background: var(--accent-light);
+  font-weight: 500;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.nav-item.active svg {
+  opacity: 1;
+}
+
+.nav-separator {
+  height: 1px;
+  background: var(--border-light);
+  margin: 8px 12px;
+}
+
+.sidebar-user {
+  padding: 16px 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sidebar-user-info {
+  overflow: hidden;
+}
+
+.sidebar-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.sidebar-user-email {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Top Bar ─────────────────────────────────────────── */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  z-index: 90;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.topbar-icon-btn:hover {
+  background: var(--bg-warm);
+  color: var(--text);
+}
+
+.topbar-icon-btn .notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid var(--surface);
+}
+
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+/* ── Main Content ────────────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--topbar-h);
+  min-height: calc(100vh - var(--topbar-h));
+  padding: 32px;
+}
+
+.settings-layout {
+  display: flex;
+  gap: 0;
+  max-width: 920px;
+}
+
+/* ── Settings Tab Nav ────────────────────────────────── */
+.settings-tabs {
+  width: 200px;
+  flex-shrink: 0;
+  padding-right: 32px;
+}
+
+.settings-tab {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  border-left: 2.5px solid transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.settings-tab:hover {
+  color: var(--text);
+  background: var(--bg-warm);
+}
+
+.settings-tab.active {
+  color: var(--accent);
+  background: var(--accent-light);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Settings Content ────────────────────────────────── */
+.settings-content {
+  flex: 1;
+  max-width: 680px;
+}
+
+.settings-panel {
+  display: none;
+  animation: panelFadeIn 0.25s ease;
+}
+
+.settings-panel.active {
+  display: block;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.settings-section {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.settings-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.settings-section-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ── Form Elements ───────────────────────────────────── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-textarea {
+  width: 100%;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  outline: none;
+  transition: all 0.15s ease;
+  resize: vertical;
+  line-height: 1.5;
+  font-family: var(--font-body);
+}
+
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-select {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 36px 0 14px;
+  outline: none;
+  transition: all 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6560' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.inline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.badge-success {
+  color: var(--success);
+  background: #e8f5ef;
+}
+
+.badge-warning {
+  color: var(--warning);
+  background: #fef8e7;
+}
+
+.badge-current {
+  color: var(--success);
+  background: #e8f5ef;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-warm);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--bg-warm);
+  border-color: var(--text-muted);
+}
+
+.btn-error-outline {
+  background: transparent;
+  color: var(--error);
+  border: 1.5px solid var(--error);
+}
+
+.btn-error-outline:hover {
+  background: #fdf2f2;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ── Avatar Upload ───────────────────────────────────── */
+.avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+
+.avatar-upload-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.avatar-upload-circle .avatar-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 50%;
+}
+
+.avatar-upload-circle:hover .avatar-overlay {
+  opacity: 1;
+}
+
+.avatar-upload-circle .avatar-overlay svg {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+
+.avatar-upload-link {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.avatar-upload-link:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Toggle Switch ───────────────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-label {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text);
+}
+
+.toggle-switch {
+  width: 44px;
+  height: 24px;
+  background: var(--border);
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+}
+
+.toggle-switch.on {
+  background: var(--accent);
+}
+
+.toggle-switch .toggle-thumb {
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.toggle-switch.on .toggle-thumb {
+  transform: translateX(20px);
+}
+
+.toggle-switch.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Connected Account Row ───────────────────────────── */
+.connected-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.connected-row:last-child {
+  border-bottom: none;
+}
+
+.connected-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.connected-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connected-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.connected-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.connected-status {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Danger Zone ─────────────────────────────────────── */
+.danger-zone {
+  border: 1.5px solid #f0d0d0;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  background: #fefafa;
+}
+
+.danger-zone .settings-section-title {
+  color: var(--error);
+  font-size: 16px;
+}
+
+.danger-zone p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* ── Plan Card ───────────────────────────────────────── */
+.plan-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.plan-card-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.plan-card-price {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.plan-card-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.plan-card-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.plan-actions .cancel-link {
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.plan-actions .cancel-link:hover {
+  color: var(--error);
+}
+
+/* ── Progress Bars ───────────────────────────────────── */
+.usage-item {
+  margin-bottom: 20px;
+}
+
+.usage-item:last-child {
+  margin-bottom: 0;
+}
+
+.usage-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.usage-label {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text);
+}
+
+.usage-value {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.usage-bar {
+  height: 8px;
+  background: var(--bg-deep);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+
+.usage-bar-fill.green {
+  background: var(--success);
+}
+
+/* ── Payment Method ──────────────────────────────────── */
+.payment-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--bg-warm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.payment-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-icon {
+  width: 42px;
+  height: 28px;
+  background: linear-gradient(135deg, #1a1f71, #2d4db5);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.payment-details {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--text);
+}
+
+.payment-details span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ── Billing Table ───────────────────────────────────── */
+.billing-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.billing-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.billing-table td {
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.billing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.billing-table .download-link {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.billing-table .download-link:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Session List ────────────────────────────────────── */
+.session-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.session-item:last-child {
+  border-bottom: none;
+}
+
+.session-info h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Privacy Links ───────────────────────────────────── */
+.privacy-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.privacy-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 450;
+  transition: color 0.15s;
+  cursor: pointer;
+}
+
+.privacy-link:hover {
+  color: var(--accent-hover);
+}
+
+.privacy-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── Saved Toast ─────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--dark);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10000;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.toast svg {
+  width: 18px;
+  height: 18px;
+  color: #5ee6a0;
+}
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    Cloz<span class="dot"></span>
+  </div>
+  <div class="plan-badge">Pro Plan</div>
+  <nav class="sidebar-nav">
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Projects
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      Templates
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      Assets
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </a>
+    <div class="nav-separator"></div>
+    <a class="nav-item active" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Help &amp; Support
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="sidebar-user-avatar">JD</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">Jane Doe</div>
+      <div class="sidebar-user-email">jane@studio.co</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Top Bar ──────────────────────────────────────── -->
+<header class="topbar">
+  <h1 class="topbar-title">Settings</h1>
+  <div class="topbar-actions">
+    <button class="topbar-icon-btn" aria-label="Notifications">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </button>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</header>
+
+<!-- ── Main Content ─────────────────────────────────── -->
+<main class="main">
+  <div class="settings-layout">
+
+    <!-- Settings Tab Navigation -->
+    <div class="settings-tabs">
+      <button class="settings-tab active" data-tab="profile">Profile</button>
+      <button class="settings-tab" data-tab="account">Account</button>
+      <button class="settings-tab" data-tab="billing">Billing &amp; Plans</button>
+      <button class="settings-tab" data-tab="notifications">Notifications</button>
+      <button class="settings-tab" data-tab="security">Security</button>
+      <button class="settings-tab" data-tab="privacy">Data &amp; Privacy</button>
+    </div>
+
+    <!-- Settings Content Area -->
+    <div class="settings-content">
+
+      <!-- ═══════ PROFILE TAB ═══════ -->
+      <div class="settings-panel active" id="panel-profile">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Profile Information</h2>
+          <p class="settings-section-desc">Update your personal details and public profile.</p>
+
+          <div class="avatar-upload">
+            <div class="avatar-upload-circle" id="avatarCircle">
+              JD
+              <div class="avatar-overlay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+            </div>
+            <span class="avatar-upload-link">Change Photo</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" value="Jane Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input type="text" class="form-input" value="jane.doe">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email<span class="inline-badge badge-success">Verified</span></label>
+            <input type="email" class="form-input" value="jane@studio.co">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea class="form-textarea" rows="3" placeholder="Tell us about yourself..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <select class="form-select">
+                <option selected>Designer</option>
+                <option>Manufacturer</option>
+                <option>E-commerce</option>
+                <option>Student</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Language</label>
+              <select class="form-select">
+                <option selected>English</option>
+                <option>&#26085;&#26412;&#35486;</option>
+                <option>&#54620;&#44397;&#50612;</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-accent" id="saveProfileBtn">Save Changes</button>
+            <button class="btn btn-ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ ACCOUNT TAB ═══════ -->
+      <div class="settings-panel" id="panel-account">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Email Address</h2>
+          <p class="settings-section-desc">Manage the email address associated with your account.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <span style="font-size:15px;font-weight:450;color:var(--text);">jane@studio.co</span>
+            <span class="inline-badge badge-success">Verified</span>
+          </div>
+          <button class="btn btn-outline btn-sm">Change Email</button>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Password</h2>
+          <p class="settings-section-desc">Keep your account secure by updating your password regularly.</p>
+          <button class="btn btn-outline btn-sm">Change Password</button>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:10px;">Last changed 30 days ago</p>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Connected Accounts</h2>
+          <p class="settings-section-desc">Link third-party accounts for faster sign-in.</p>
+          <div class="connected-row">
+            <div class="connected-info">
+              <div class="connected-icon">
+                <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              </div>
+              <div>
+                <div class="connected-name">Google</div>
+                <div class="connected-status">Connected</div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm">Disconnect</button>
+          </div>
+          <div class="connected-row">
+            <div class="connected-info">
+              <div class="connected-icon">
+                <svg viewBox="0 0 24 24" fill="#1A1816"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              </div>
+              <div>
+                <div class="connected-name">Apple</div>
+                <div class="connected-status">Not connected</div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm">Connect</button>
+          </div>
+        </div>
+
+        <div class="settings-section" style="border-bottom:none;padding-bottom:0;">
+          <div class="danger-zone">
+            <h2 class="settings-section-title">Danger Zone</h2>
+            <p>Permanently delete your account and all associated data. This action cannot be undone and all your projects, assets, and export history will be lost.</p>
+            <button class="btn btn-error-outline btn-sm">Delete Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ BILLING & PLANS TAB ═══════ -->
+      <div class="settings-panel" id="panel-billing">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Current Plan</h2>
+          <p class="settings-section-desc">Manage your subscription and billing details.</p>
+          <div class="plan-card">
+            <div class="plan-card-info">
+              <h3>Pro Plan</h3>
+              <div class="plan-card-price">$29<span>/mo</span></div>
+              <div class="plan-card-meta">Next renewal: April 1, 2026</div>
+            </div>
+            <div class="plan-actions">
+              <button class="btn btn-accent btn-sm">Upgrade to Business</button>
+              <span class="cancel-link">Cancel Subscription</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Usage This Period</h2>
+          <p class="settings-section-desc">Your resource consumption since March 1, 2026.</p>
+          <div class="usage-item">
+            <div class="usage-header">
+              <span class="usage-label">Exports</span>
+              <span class="usage-value">47 / 100</span>
+            </div>
+            <div class="usage-bar"><div class="usage-bar-fill" style="width:47%"></div></div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-header">
+              <span class="usage-label">Storage</span>
+              <span class="usage-value">3.2 / 10 GB</span>
+            </div>
+            <div class="usage-bar"><div class="usage-bar-fill green" style="width:32%"></div></div>
+          </div>
+          <div class="usage-item">
+            <div class="usage-header">
+              <span class="usage-label">AI Credits</span>
+              <span class="usage-value">18 / 50</span>
+            </div>
+            <div class="usage-bar"><div class="usage-bar-fill" style="width:36%"></div></div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Payment Method</h2>
+          <p class="settings-section-desc">Update your card details or add a new payment method.</p>
+          <div class="payment-card">
+            <div class="payment-info">
+              <div class="payment-icon">VISA</div>
+              <div class="payment-details">
+                Visa ending in 4242
+                <span>Expires 12/27</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm">Update</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Billing History</h2>
+          <p class="settings-section-desc">Download invoices for your records.</p>
+          <table class="billing-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Invoice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mar 1, 2026</td>
+                <td>Pro Plan - Monthly</td>
+                <td>$29.00</td>
+                <td><a class="download-link" href="#">Download</a></td>
+              </tr>
+              <tr>
+                <td>Feb 1, 2026</td>
+                <td>Pro Plan - Monthly</td>
+                <td>$29.00</td>
+                <td><a class="download-link" href="#">Download</a></td>
+              </tr>
+              <tr>
+                <td>Jan 1, 2026</td>
+                <td>Pro Plan - Monthly</td>
+                <td>$29.00</td>
+                <td><a class="download-link" href="#">Download</a></td>
+              </tr>
+              <tr>
+                <td>Dec 1, 2025</td>
+                <td>Pro Plan - Monthly</td>
+                <td>$29.00</td>
+                <td><a class="download-link" href="#">Download</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══════ NOTIFICATIONS TAB ═══════ -->
+      <div class="settings-panel" id="panel-notifications">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Email Notifications</h2>
+          <p class="settings-section-desc">Choose which email notifications you'd like to receive.</p>
+          <div class="toggle-row">
+            <span class="toggle-label">Product updates &amp; new features</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Export completion</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Usage limit warnings</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Tips &amp; tutorials</span>
+            <button class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Marketing &amp; promotions</span>
+            <button class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">In-App Notifications</h2>
+          <p class="settings-section-desc">Control notifications shown inside the application.</p>
+          <div class="toggle-row">
+            <span class="toggle-label">System announcements</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Export completed</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Storage warnings</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ SECURITY TAB ═══════ -->
+      <div class="settings-panel" id="panel-security">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Two-Factor Authentication</h2>
+          <p class="settings-section-desc">Add an extra layer of security to your account by requiring a second form of verification.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <span class="inline-badge badge-warning" style="margin-left:0;">Not enabled</span>
+          </div>
+          <button class="btn btn-accent btn-sm">Enable 2FA</button>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:12px;line-height:1.6;">When enabled, you'll be asked to enter a code from your authenticator app each time you sign in. This helps protect your account even if your password is compromised.</p>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Active Sessions</h2>
+          <p class="settings-section-desc">Manage your active sessions across devices. Revoke access to sessions you don't recognize.</p>
+
+          <div class="session-item">
+            <div class="session-info">
+              <h4>Chrome on macOS <span class="inline-badge badge-current">Current</span></h4>
+              <div class="session-meta">
+                IP: 192.168.1.42 &middot; San Francisco, CA<br>
+                Last active: Just now
+              </div>
+            </div>
+          </div>
+
+          <div class="session-item">
+            <div class="session-info">
+              <h4>Safari on iPhone</h4>
+              <div class="session-meta">
+                IP: 10.0.0.15 &middot; San Francisco, CA<br>
+                Last active: 2 hours ago
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm">Revoke</button>
+          </div>
+
+          <div class="session-item">
+            <div class="session-info">
+              <h4>Firefox on Windows</h4>
+              <div class="session-meta">
+                IP: 203.0.113.88 &middot; New York, NY<br>
+                Last active: 3 days ago
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm">Revoke</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button class="btn btn-outline btn-sm">Revoke All Other Sessions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ DATA & PRIVACY TAB ═══════ -->
+      <div class="settings-panel" id="panel-privacy">
+        <div class="settings-section">
+          <h2 class="settings-section-title">Data Export</h2>
+          <p class="settings-section-desc">Download a copy of all your data, including projects, assets, and account information.</p>
+          <button class="btn btn-outline btn-sm">Request Data Export</button>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:10px;">Last export: Never</p>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Cookie Preferences</h2>
+          <p class="settings-section-desc">Manage how we use cookies on your device.</p>
+          <div class="toggle-row">
+            <span class="toggle-label">Essential cookies</span>
+            <button class="toggle-switch on disabled"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Analytics cookies</span>
+            <button class="toggle-switch on" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Marketing cookies</span>
+            <button class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-thumb"></div></button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section-title">Privacy</h2>
+          <p class="settings-section-desc">Review our policies and legal documents.</p>
+          <div class="privacy-links">
+            <a class="privacy-link" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Privacy Policy
+            </a>
+            <a class="privacy-link" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Terms of Service
+            </a>
+            <a class="privacy-link" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Cookie Policy
+            </a>
+            <a class="privacy-link" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Data Processing Agreement (DPA)
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.settings-content -->
+  </div><!-- /.settings-layout -->
+</main>
+
+<!-- ── Toast ────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  Saved!
+</div>
+
+<script>
+/* ── Tab Switching ──────────────────────────────────── */
+const tabs = document.querySelectorAll('.settings-tab');
+const panels = document.querySelectorAll('.settings-panel');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.getAttribute('data-tab');
+
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    panels.forEach(p => {
+      p.classList.remove('active');
+      p.style.animation = 'none';
+    });
+
+    const panel = document.getElementById('panel-' + target);
+    if (panel) {
+      /* force reflow for re-triggering animation */
+      void panel.offsetWidth;
+      panel.style.animation = '';
+      panel.classList.add('active');
+    }
+  });
+});
+
+/* ── Toggle Switch ──────────────────────────────────── */
+function toggleSwitch(el) {
+  if (el.classList.contains('disabled')) return;
+  el.classList.toggle('on');
+}
+
+/* ── Save Button Toast ──────────────────────────────── */
+const saveBtn = document.getElementById('saveProfileBtn');
+const toast = document.getElementById('toast');
+
+if (saveBtn) {
+  saveBtn.addEventListener('click', () => {
+    /* Brief button text change */
+    const originalText = saveBtn.textContent;
+    saveBtn.textContent = 'Saved!';
+    saveBtn.classList.remove('btn-accent');
+    saveBtn.classList.add('btn-success');
+
+    /* Show toast */
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      saveBtn.textContent = originalText;
+      saveBtn.classList.remove('btn-success');
+      saveBtn.classList.add('btn-accent');
+    }, 1800);
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>

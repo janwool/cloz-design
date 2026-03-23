@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloz Design — 3D Fashion Design, Simplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Modern Bright Color Palette */
+  --bg: #F8FAFC;
+  --bg-warm: #F1F5F9;
+  --bg-deep: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFBFC;
+  --dark: #0F172A;
+  --dark-soft: #1E293B;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --accent: #0EA5E9;
+  --accent-hover: #0284C7;
+  --accent-light: #E0F2FE;
+  --accent-glow: rgba(14, 165, 233, 0.15);
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nav-height: 72px;
+  --max-w: 1240px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ============= NAVIGATION ============= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-light);
+}
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+.nav-logo .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 1px;
+  position: relative;
+  top: -1px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14.5px;
+  font-weight: 450;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-ghost {
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--bg-warm); }
+.btn-primary {
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--dark);
+  border-radius: var(--radius-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  background: var(--dark-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn-accent {
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.01em;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.35);
+}
+.btn-outline {
+  padding: 13px 30px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--text-muted);
+  background: var(--surface);
+}
+
+/* ============= HERO ============= */
+.hero {
+  padding: calc(var(--nav-height) + 80px) 32px 100px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  min-height: 100vh;
+}
+.hero-content { position: relative; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  background: var(--accent-light);
+  border: 1px solid var(--accent-glow);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 32px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-badge .badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--dark);
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 460px;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 48px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+}
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.hero-mockup {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.mockup-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--border-light);
+}
+.mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.mockup-dot:nth-child(1) { background: #E8A0A0; }
+.mockup-dot:nth-child(2) { background: #E8D5A0; }
+.mockup-dot:nth-child(3) { background: #A0D4A8; }
+.mockup-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(100% - 42px);
+}
+.mockup-2d {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border-light);
+  background: #FEFEFE;
+}
+.pattern-piece {
+  width: 140px;
+  height: 180px;
+  border: 2px dashed var(--border);
+  border-radius: 4px 4px 40px 40px;
+  position: relative;
+  background: linear-gradient(135deg, #F7E8DB 0%, #F0D8C8 100%);
+}
+.pattern-piece::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 12px;
+  border-radius: 0 0 20px 20px;
+  border: 2px dashed var(--text-muted);
+  border-top: none;
+}
+.pattern-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.mockup-3d {
+  background: linear-gradient(145deg, #1A1816 0%, #2C2926 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.tshirt-3d {
+  width: 120px;
+  height: 140px;
+  background: linear-gradient(145deg, #D4A574 0%, #C49064 50%, #B8845C 100%);
+  border-radius: 8px 8px 4px 4px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.tshirt-3d::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 16px;
+  background: #1A1816;
+  border-radius: 0 0 14px 14px;
+}
+.tshirt-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -20px;
+  right: -20px;
+  height: 30px;
+  background: linear-gradient(145deg, #D4A574, #C49064);
+  border-radius: 0 0 50% 50%;
+}
+.mockup-3d .grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.hero-float-card {
+  position: absolute;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 14px 18px;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-float-card.card-fabric {
+  bottom: -20px;
+  left: -30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fabric-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+.fabric-swatch.denim { background: linear-gradient(135deg, #5B7FA5, #4A6B8A); }
+.fabric-info { font-size: 12px; }
+.fabric-info strong { display: block; font-weight: 600; font-size: 13px; }
+.fabric-info span { color: var(--text-muted); }
+.hero-float-card.card-export {
+  top: 60px;
+  right: -20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.export-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--success);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+.export-info { font-size: 12px; }
+.export-info strong { display: block; font-weight: 600; font-size: 13px; }
+.export-info span { color: var(--success); }
+
+/* ============= BRANDS ============= */
+.brands {
+  padding: 60px 32px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-warm);
+}
+.brands-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  text-align: center;
+}
+.brands-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+.brands-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.brand-item {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+  transition: opacity 0.3s;
+}
+.brand-item:hover { opacity: 0.8; }
+
+/* ============= FEATURES ============= */
+.features {
+  padding: 120px 32px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 64px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-light);
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+.feature-icon.icon-editor {
+  background: linear-gradient(135deg, #FBF3EE, #F5E6DA);
+  color: var(--accent);
+}
+.feature-icon.icon-3d {
+  background: linear-gradient(135deg, #EEF5F3, #DAF0E8);
+  color: var(--success);
+}
+.feature-icon.icon-export {
+  background: linear-gradient(135deg, #F0EEF5, #E2DCF0);
+  color: #6B5BA8;
+}
+.feature-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.feature-card p {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.feature-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--bg-warm);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 20px;
+}
+
+/* ============= HOW IT WORKS ============= */
+.how-it-works {
+  padding: 120px 32px;
+  background: var(--dark);
+  color: #F5F2EE;
+  position: relative;
+  overflow: hidden;
+}
+.how-it-works::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(184, 92, 56, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(45, 122, 95, 0.04) 0%, transparent 50%);
+}
+.how-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  position: relative;
+}
+.how-inner .section-title { color: #F5F2EE; }
+.how-inner .section-desc { color: #9C9690; }
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+.step {
+  text-align: center;
+  padding: 32px 24px;
+}
+.step-number {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(255,255,255,0.03);
+  position: relative;
+}
+.step h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.step p {
+  font-size: 14.5px;
+  color: #9C9690;
+  line-height: 1.7;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ============= SHOWCASE ============= */
+.showcase {
+  padding: 120px 32px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.showcase-visual {
+  background: linear-gradient(145deg, #1A1816, #2C2926);
+  border-radius: var(--radius-xl);
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow-xl);
+}
+.showcase-visual .grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.showcase-ui {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+  width: 85%;
+  height: 75%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+}
+.showcase-sidebar {
+  width: 54px;
+  background: #242220;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.showcase-sidebar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #6B6560;
+}
+.showcase-sidebar-icon.active {
+  background: var(--accent);
+  color: white;
+}
+.showcase-panel-left {
+  flex: 1;
+  background: #FEFEFE;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.showcase-panel-left .panel-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.showcase-pattern-area {
+  flex: 1;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.showcase-pattern-shape {
+  width: 60%;
+  height: 70%;
+  border: 2px dashed var(--border);
+  border-radius: 4px 4px 30% 30%;
+  background: linear-gradient(135deg, #FADCD0 0%, #F0C8B8 100%);
+  position: relative;
+}
+.showcase-panel-right {
+  flex: 1.3;
+  background: #1A1816;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.showcase-3d-object {
+  width: 50%;
+  height: 65%;
+  background: linear-gradient(145deg, #D4A574, #B8845C);
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  position: relative;
+}
+.showcase-3d-object::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 14px;
+  background: #1A1816;
+  border-radius: 0 0 12px 12px;
+}
+.showcase-props {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+}
+.showcase-prop-chip {
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  font-size: 9px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============= TESTIMONIALS ============= */
+.testimonials {
+  padding: 120px 32px;
+  background: var(--bg-warm);
+}
+.testimonials-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  transition: all 0.3s;
+}
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 20px;
+  color: #D4A853;
+  font-size: 14px;
+}
+.testimonial-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg-deep), var(--bg-warm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+.testimonial-name {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.testimonial-role {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============= CTA ============= */
+.cta-section {
+  padding: 120px 32px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  text-align: center;
+}
+.cta-card {
+  background: var(--dark);
+  border-radius: var(--radius-xl);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgba(184, 92, 56, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 100%, rgba(45, 122, 95, 0.1) 0%, transparent 50%);
+}
+.cta-card > * { position: relative; }
+.cta-card .section-title {
+  color: #F5F2EE;
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+.cta-desc {
+  font-size: 17px;
+  color: #9C9690;
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.cta-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.cta-actions .btn-accent {
+  padding: 16px 40px;
+  font-size: 16px;
+}
+.cta-note {
+  font-size: 13px;
+  color: #6B6560;
+  margin-top: 20px;
+}
+
+/* ============= FOOTER ============= */
+.footer {
+  padding: 80px 32px 40px;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+.footer-brand .nav-logo { margin-bottom: 16px; }
+.footer-brand p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 280px;
+}
+.footer-col h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a {
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--text); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-light);
+}
+.footer-bottom p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.footer-social a:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+/* ============= ANIMATIONS ============= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============= RESPONSIVE ============= */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; min-height: auto; padding-bottom: 60px; }
+  .features-grid, .steps-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .hero { padding: calc(var(--nav-height) + 40px) 20px 60px; }
+  .nav-links { display: none; }
+  .features-grid, .steps-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 24px; }
+  .cta-card { padding: 48px 28px; }
+  .showcase-ui { width: 95%; height: 80%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Cloz<span class="dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="auth.html" class="btn-ghost">Log in</a>
+      <a href="auth.html#register" class="btn-primary">Start Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Now in Public Beta
+    </div>
+    <h1>Design fashion in 3D, <em>effortlessly</em></h1>
+    <p class="hero-desc">
+      The simplest way to create stunning 3D garment visuals. Edit on familiar 2D patterns, see instant 3D results. No modeling skills required.
+    </p>
+    <div class="hero-actions">
+      <a href="auth.html#register" class="btn-accent">Start designing — it's free</a>
+      <a href="#how-it-works" class="btn-outline">See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">12K+</div>
+        <div class="hero-stat-label">Designers onboard</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">85K+</div>
+        <div class="hero-stat-label">Designs created</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9</div>
+        <div class="hero-stat-label">User rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-mockup">
+      <div class="mockup-toolbar">
+        <span class="mockup-dot"></span>
+        <span class="mockup-dot"></span>
+        <span class="mockup-dot"></span>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-2d">
+          <div class="pattern-piece"></div>
+          <div class="pattern-label">2D Pattern View</div>
+        </div>
+        <div class="mockup-3d">
+          <div class="grid-lines"></div>
+          <div class="tshirt-3d"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-float-card card-fabric">
+      <div class="fabric-swatch denim"></div>
+      <div class="fabric-info">
+        <strong>Denim Twill</strong>
+        <span>280gsm · Cotton</span>
+      </div>
+    </div>
+    <div class="hero-float-card card-export" style="animation-delay: -3s;">
+      <div class="export-icon">✓</div>
+      <div class="export-info">
+        <strong>Export Ready</strong>
+        <span>4K · PNG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands">
+  <div class="brands-inner">
+    <div class="brands-label">Trusted by teams at</div>
+    <div class="brands-grid">
+      <span class="brand-item">ZARA</span>
+      <span class="brand-item">H&M</span>
+      <span class="brand-item">UNIQLO</span>
+      <span class="brand-item">ASOS</span>
+      <span class="brand-item">SHEIN</span>
+      <span class="brand-item">Revolve</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal" id="features">
+  <div class="section-label">Core Features</div>
+  <h2 class="section-title">Everything you need to bring garments to life</h2>
+  <p class="section-desc">From pattern editing to photorealistic renders, Cloz gives you professional-grade tools wrapped in an intuitive interface.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon icon-editor">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>2D Pattern Editor</h3>
+      <p>Edit designs directly on flat pattern pieces. Upload prints, adjust colors, swap fabrics — all in a familiar 2D canvas that syncs to 3D in real time.</p>
+      <span class="feature-tag">Core Feature</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-3d">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <h3>Instant 3D Preview</h3>
+      <p>See your garment take shape in photorealistic 3D. Rotate, zoom, and inspect every detail with PBR materials and realistic fabric physics.</p>
+      <span class="feature-tag">Real-time</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-export">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <h3>Marketing-Ready Output</h3>
+      <p>Export high-res product shots, 360° videos, and embeddable 3D viewers. Ready for your e-commerce store, social media, or lookbook.</p>
+      <span class="feature-tag">Multi-format</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works reveal" id="how-it-works">
+  <div class="how-inner">
+    <div class="section-label" style="color: var(--accent);">How It Works</div>
+    <h2 class="section-title">Three steps to stunning 3D garments</h2>
+    <p class="section-desc">No 3D expertise needed. Pick a template, customize it your way, and export professional visuals in minutes.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Choose a Template</h3>
+        <p>Browse our library of garment templates — t-shirts, dresses, jackets, and more. Each one is ready for customization.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Design in 2D</h3>
+        <p>Apply your patterns, prints, and colors on the flat pattern view. Every edit syncs to the 3D model in real time.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Export & Share</h3>
+        <p>Generate product photos, videos, or an interactive 3D viewer. Embed anywhere or download in publication-ready quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase reveal">
+  <div class="section-label">Product Preview</div>
+  <h2 class="section-title">A workspace designed for creativity</h2>
+  <p class="section-desc">Split-view editing lets you work in 2D while watching your garment come alive in 3D.</p>
+  <div class="showcase-visual">
+    <div class="grid-bg"></div>
+    <div class="showcase-ui">
+      <div class="showcase-sidebar">
+        <div class="showcase-sidebar-icon active">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 1H3a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2V3a2 2 0 00-2-2z"/></svg>
+        </div>
+        <div class="showcase-sidebar-icon">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="6"/></svg>
+        </div>
+        <div class="showcase-sidebar-icon">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7h12M7 1v12"/></svg>
+        </div>
+        <div class="showcase-sidebar-icon">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l10 10M12 2L2 12"/></svg>
+        </div>
+      </div>
+      <div class="showcase-panel-left">
+        <div class="panel-title">Pattern Editor</div>
+        <div class="showcase-pattern-area">
+          <div class="showcase-pattern-shape"></div>
+        </div>
+      </div>
+      <div class="showcase-panel-right">
+        <div class="showcase-3d-object"></div>
+        <div class="showcase-props">
+          <span class="showcase-prop-chip">Cotton · 180gsm</span>
+          <span class="showcase-prop-chip">Front View</span>
+          <span class="showcase-prop-chip">1:1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+  <div class="testimonials-inner">
+    <div class="section-label">What People Say</div>
+    <h2 class="section-title" style="margin-bottom: 60px;">Loved by designers worldwide</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Cloz completely changed how I present designs to clients. What used to take days of sampling now takes minutes in 3D. The quality is incredible."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SR</div>
+          <div>
+            <div class="testimonial-name">Sarah Reynolds</div>
+            <div class="testimonial-role">Fashion Designer, London</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We've cut our product photography budget by 60%. The 3D renders are so realistic that customers can't tell the difference. Game changer for our Shopify store."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MK</div>
+          <div>
+            <div class="testimonial-name">Marcus Kim</div>
+            <div class="testimonial-role">E-commerce Director, Seoul</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a student, I couldn't afford CLO3D. Cloz gives me everything I need at a fraction of the cost. The template system makes it so easy to get started."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AL</div>
+          <div>
+            <div class="testimonial-name">Amara Lopez</div>
+            <div class="testimonial-role">Fashion Student, NYC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="cta-card">
+    <h2 class="section-title" style="text-align: center;">Ready to design in 3D?</h2>
+    <p class="cta-desc">Join thousands of designers creating stunning 3D garments without the complexity. Start for free, upgrade when you're ready.</p>
+    <div class="cta-actions">
+      <a href="auth.html#register" class="btn-accent">Get started for free</a>
+    </div>
+    <p class="cta-note">No credit card required · Free plan available forever</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Cloz<span class="dot"></span></a>
+        <p>The simplest way to create professional 3D garment visuals. Design, render, and share — all from your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">API Docs</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">DPA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cloz Design. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Discord">◆</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="GitHub">⌂</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

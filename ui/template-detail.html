@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Crew Neck T-Shirt — Template Detail | Cloz Design</title>
+<meta name="description" content="Customize this Classic Crew Neck T-Shirt template with Cloz Design's 2D pattern editor and real-time 3D preview. Start designing now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Modern Bright Color Palette */
+  --bg: #F8FAFC;
+  --bg-warm: #F1F5F9;
+  --bg-deep: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFBFC;
+  --dark: #0F172A;
+  --dark-soft: #1E293B;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --accent: #0EA5E9;
+  --accent-hover: #0284C7;
+  --accent-light: #E0F2FE;
+  --accent-glow: rgba(14, 165, 233, 0.15);
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --nav-height: 72px;
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; font-size: inherit; }
+img { max-width: 100%; display: block; }
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 1000;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-left { display: flex; align-items: center; gap: 32px; }
+
+.nav-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.nav-logo .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 1px;
+  position: relative;
+  top: -1px;
+}
+
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.nav-back:hover { color: var(--text); }
+
+.nav-back svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn-ghost {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover { background: var(--bg-warm); }
+
+.btn-primary {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+}
+
+.btn-primary svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.btn-secondary svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* Main Content */
+.main-container {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+}
+
+/* Breadcrumb */
+.breadcrumb-section {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.breadcrumb {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.breadcrumb a:hover { color: var(--accent); }
+
+.breadcrumb svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* Detail Layout */
+.detail-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 28px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 48px;
+}
+
+/* Preview Section */
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.preview-main {
+  position: relative;
+  background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-deep) 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.preview-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  background: var(--success);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.preview-badge.pro {
+  background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+}
+
+.preview-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.preview-nav:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.preview-nav.prev { left: 16px; }
+.preview-nav.next { right: 16px; }
+
+.preview-nav svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+}
+
+.preview-thumbs {
+  display: flex;
+  gap: 12px;
+}
+
+.thumb-item {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  opacity: 0.7;
+}
+
+.thumb-item:hover,
+.thumb-item.active {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info Section */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.template-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.template-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 6px 12px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.template-category-tag svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.template-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.template-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.template-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.stars svg {
+  width: 16px;
+  height: 16px;
+  fill: #E8A53E;
+}
+
+.rating-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.template-downloads {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.template-downloads svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.template-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Features List */
+.features-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.feature-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--success);
+  stroke-width: 2;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* Specs Grid */
+.specs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.spec-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.spec-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+/* Action Buttons */
+.actions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-large {
+  padding: 16px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.btn-large svg {
+  width: 20px;
+  height: 20px;
+}
+
+.action-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Related Templates */
+.related-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 28px;
+  border-top: 1px solid var(--border);
+}
+
+.related-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.related-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.view-all-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: gap 0.2s;
+}
+
+.view-all-link:hover { gap: 8px; }
+
+.view-all-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.related-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.related-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.related-preview {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-deep) 100%);
+  overflow: hidden;
+}
+
+.related-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.related-card:hover .related-preview img {
+  transform: scale(1.05);
+}
+
+.related-info {
+  padding: 14px;
+}
+
+.related-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detail-layout > * {
+  animation: fadeInUp 0.6s ease both;
+}
+
+.info-section {
+  animation-delay: 0.1s;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-layout {
+    padding: 24px 20px;
+  }
+  
+  .template-title {
+    font-size: 28px;
+  }
+  
+  .features-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .specs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="templates.html" class="nav-back">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Templates
+      </a>
+    </div>
+    <a href="landing.html" class="nav-logo">
+      Cloz<span class="dot"></span>
+    </a>
+    <div class="nav-actions">
+      <a href="auth.html" class="btn-ghost">Sign In</a>
+      <a href="editor.html" class="btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Start Designing
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main-container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb-section">
+    <nav class="breadcrumb">
+      <a href="landing.html">Home</a>
+      <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="templates.html">Templates</a>
+      <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="templates.html">T-Shirts</a>
+      <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <span>Classic Crew Neck T-Shirt</span>
+    </nav>
+  </div>
+
+  <!-- Detail Layout -->
+  <div class="detail-layout">
+    <!-- Preview Section -->
+    <div class="preview-section">
+      <div class="preview-main">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=600&fit=crop" alt="Classic Crew Neck T-Shirt">
+        <span class="preview-badge">Free</span>
+        <button class="preview-nav prev">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="preview-nav next">
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="preview-thumbs">
+        <div class="thumb-item active">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&h=200&fit=crop" alt="View 1">
+        </div>
+        <div class="thumb-item">
+          <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=200&h=200&fit=crop" alt="View 2">
+        </div>
+        <div class="thumb-item">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=200&h=200&fit=crop" alt="View 3">
+        </div>
+        <div class="thumb-item">
+          <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=200&h=200&fit=crop" alt="View 4">
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section">
+      <div class="template-header">
+        <div class="template-category-tag">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+          T-Shirts
+        </div>
+        <h1 class="template-title">Classic Crew Neck T-Shirt</h1>
+        <div class="template-meta-row">
+          <div class="template-rating">
+            <div class="stars">
+              <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="rating-text">4.8 (256 reviews)</span>
+          </div>
+          <div class="template-downloads">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            12.5k downloads
+          </div>
+        </div>
+      </div>
+
+      <p class="template-description">
+        A versatile classic crew neck t-shirt template perfect for casual wear designs. 
+        Features a relaxed fit with a comfortable neckline and standard short sleeves. 
+        Ideal for custom prints, embroidery, and brand merchandise. Fully customizable 
+        with our 2D pattern editor and real-time 3D preview.
+      </p>
+
+      <div class="features-section">
+        <h3 class="section-subtitle">Features</h3>
+        <div class="features-list">
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            2D Pattern Editor Ready
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Real-time 3D Preview
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Multiple Fabric Options
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Custom Print Support
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Size Range XS-3XL
+          </div>
+          <div class="feature-item">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Export to Multiple Formats
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-section">
+        <h3 class="section-subtitle">Specifications</h3>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">File Format</span>
+            <span class="spec-value">OBJ, FBX, GLB</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Poly Count</span>
+            <span class="spec-value">12,500</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Texture</span>
+            <span class="spec-value">4K PBR</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Rigged</span>
+            <span class="spec-value">Yes</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">UV Mapped</span>
+            <span class="spec-value">Yes</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">License</span>
+            <span class="spec-value">Commercial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-section">
+        <a href="editor.html" class="btn-primary btn-large">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Start Designing Online
+        </a>
+        <button class="btn-secondary btn-large">
+          <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Add to Favorites
+        </button>
+        <p class="action-note">Free to use. No credit card required.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Templates -->
+  <section class="related-section">
+    <div class="related-header">
+      <h2 class="related-title">Similar Templates</h2>
+      <a href="templates.html" class="view-all-link">
+        View All
+        <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+    <div class="related-grid">
+      <a href="template-detail.html" class="related-card">
+        <div class="related-preview">
+          <img src="https://images.unsplash.com/photo-1625910513413-5fc4e5e6727e?w=400&h=500&fit=crop" alt="Polo Shirt">
+        </div>
+        <div class="related-info">
+          <h3 class="related-name">Classic Polo Shirt</h3>
+        </div>
+      </a>
+      <a href="template-detail.html" class="related-card">
+        <div class="related-preview">
+          <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=500&fit=crop" alt="V-Neck T-Shirt">
+        </div>
+        <div class="related-info">
+          <h3 class="related-name">V-Neck T-Shirt</h3>
+        </div>
+      </a>
+      <a href="template-detail.html" class="related-card">
+        <div class="related-preview">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop" alt="Long Sleeve Tee">
+        </div>
+        <div class="related-info">
+          <h3 class="related-name">Long Sleeve Tee</h3>
+        </div>
+      </a>
+      <a href="template-detail.html" class="related-card">
+        <div class="related-preview">
+          <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&h=500&fit=crop" alt="Tank Top">
+        </div>
+        <div class="related-info">
+          <h3 class="related-name">Tank Top</h3>
+        </div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+// Thumbnail click handler
+document.querySelectorAll('.thumb-item').forEach(thumb => {
+  thumb.addEventListener('click', function() {
+    document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    
+    // Update main preview
+    const mainImg = document.querySelector('.preview-main img');
+    const newSrc = this.querySelector('img').src.replace('w=200&h=200', 'w=800&h=600');
+    mainImg.src = newSrc;
+  });
+});
+
+// Preview navigation
+let currentImageIndex = 0;
+const thumbs = document.querySelectorAll('.thumb-item');
+
+function updatePreview(index) {
+  thumbs.forEach(t => t.classList.remove('active'));
+  thumbs[index].classList.add('active');
+  const mainImg = document.querySelector('.preview-main img');
+  const newSrc = thumbs[index].querySelector('img').src.replace('w=200&h=200', 'w=800&h=600');
+  mainImg.src = newSrc;
+}
+
+document.querySelector('.preview-nav.prev').addEventListener('click', () => {
+  currentImageIndex = (currentImageIndex - 1 + thumbs.length) % thumbs.length;
+  updatePreview(currentImageIndex);
+});
+
+document.querySelector('.preview-nav.next').addEventListener('click', () => {
+  currentImageIndex = (currentImageIndex + 1) % thumbs.length;
+  updatePreview(currentImageIndex);
+});
+</script>
+
+</body>
+</html>
