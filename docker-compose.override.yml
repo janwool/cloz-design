@@ -1,0 +1,27 @@
+# Docker Compose 开发环境覆盖配置
+# 用于本地开发，自动挂载代码卷
+
+services:
+  api:
+    build:
+      target: builder
+    volumes:
+      - ./apps/api/src:/app/src:ro
+      - ./apps/api/package.json:/app/package.json:ro
+    environment:
+      NODE_ENV: development
+    command: yarn dev
+
+  web:
+    build:
+      target: builder
+    volumes:
+      - ./apps/web/src:/app/src:ro
+      - ./apps/web/public:/app/public:ro
+      - ./apps/web/index.html:/app/index.html:ro
+      - ./apps/web/package.json:/app/package.json:ro
+    environment:
+      NODE_ENV: development
+    command: yarn dev --host
+    ports:
+      - "3000:3000"
