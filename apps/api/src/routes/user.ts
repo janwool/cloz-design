@@ -134,4 +134,34 @@ router.delete('/account', authenticate, async (req: AuthRequest, res, next) => {
   }
 });
 
+// 获取用户列表 (Admin 专用)
+router.get('/', auth, adminOnly, async (req, res) => {
+  try {
+    const { page = 1, limit = 10, search = '' } = req.query;
+    const query = search ? { email: new RegExp(search as string, 'i') } : {};
+    
+    const users = await User.find(query)
+      .select('-password')
+      .limit(Number(limit))
+      .skip((Number(page) - 1) * Number(limit))
+      .sort({ createdAt: -1 });
+    
+    const total = await User.countDocuments(query);
+    res.json({ users, total });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch users' });
+  }
+});
+
+// 更新用户状态 (Admin 专用)
+router.patch('/:id', auth, adminOnly, async (req, res) => {
+  try {
+    const { isActive } = req.body;
+    const user = await User.findByIdAndUpdate(req.params.id, { isActive }, { new: true });
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to update user status' });
+  }
+});
+
 export default router;
