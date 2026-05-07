@@ -2,10 +2,10 @@
   <div class="dashboard">
     <aside class="sidebar">
       <div class="sidebar-header">
-        <router-link to="/" class="logo">
+        <a href="/" class="logo">
           <span class="logo-text">Cloz</span>
           <span class="logo-dot"></span>
-        </router-link>
+        </a>
       </div>
 
       <div class="plan-badge" :class="authStore.user?.subscription?.plan">
@@ -16,7 +16,7 @@
       </div>
 
       <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item active">
+        <a href="/dashboard" class="nav-item active">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7"/>
             <rect x="14" y="3" width="7" height="7"/>
@@ -24,32 +24,40 @@
             <rect x="3" y="14" width="7" height="7"/>
           </svg>
           Dashboard
-        </router-link>
-        <router-link to="/templates" class="nav-item">
+        </a>
+        <a href="/renders" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          Renders
+        </a>
+        <a href="/templates" class="nav-item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="12 2 2 7 12 12 22 7 12 2"/>
             <polyline points="2 17 12 22 22 17"/>
             <polyline points="2 12 12 17 22 12"/>
           </svg>
           Templates
-        </router-link>
-        <router-link to="/editor" class="nav-item">
+        </a>
+        <a href="/editor" class="nav-item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
           </svg>
           Editor
-        </router-link>
+        </a>
       </nav>
 
       <div class="sidebar-footer">
-        <router-link to="/settings" class="nav-item">
+        <a href="/settings" class="nav-item">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
           Settings
-        </router-link>
+        </a>
         <button class="nav-item" @click="logout">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -65,13 +73,13 @@
       <header class="topbar">
         <h1>Dashboard</h1>
         <div class="topbar-actions">
-          <router-link to="/templates" class="btn-primary">
+          <a href="/templates" class="btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="12" y1="5" x2="12" y2="19"/>
               <line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
             New Project
-          </router-link>
+          </a>
           <div class="user-menu">
             <div class="avatar">
               {{ userInitials }}
@@ -107,8 +115,8 @@
                 </svg>
               </div>
               <div class="stat-info">
-                <span class="stat-value">0</span>
-                <span class="stat-label">Exports</span>
+                <span class="stat-value">{{ totalRenders }}</span>
+                <span class="stat-label">Renders</span>
               </div>
             </div>
             <div class="stat-card">
@@ -130,12 +138,12 @@
         <section class="projects-section">
           <div class="section-header">
             <h2>Recent Projects</h2>
-            <router-link to="/templates" class="btn-text">
+            <a href="/templates" class="btn-text">
               View All
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"/>
               </svg>
-            </router-link>
+            </a>
           </div>
 
           <div v-if="projectStore.loading" class="loading-state">
@@ -154,9 +162,9 @@
             </div>
             <h3>No projects yet</h3>
             <p>Start by creating your first design project</p>
-            <router-link to="/templates" class="btn-primary">
+            <a href="/templates" class="btn-primary">
               Browse Templates
-            </router-link>
+            </a>
           </div>
 
           <div v-else class="projects-grid">
@@ -168,8 +176,8 @@
             >
               <div class="project-thumbnail">
                 <img
-                  v-if="project.thumbnail"
-                  :src="project.thumbnail"
+                  v-if="getProjectPreview(project)"
+                  :src="getProjectPreview(project)"
                   :alt="project.name"
                 />
                 <div v-else class="project-placeholder">
@@ -195,7 +203,10 @@
               <div class="project-info">
                 <h4>{{ project.name }}</h4>
                 <p>{{ project.templateId?.name || 'Unknown Template' }}</p>
-                <span class="project-date">{{ formatDate(project.lastEditedAt) }}</span>
+                <div class="project-meta">
+                  <span class="project-date">{{ formatDate(project.lastEditedAt) }}</span>
+                  <span v-if="project.renders?.length" class="project-render-badge">{{ project.renders.length }} renders</span>
+                </div>
               </div>
             </div>
           </div>
@@ -207,7 +218,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter } from '@/router/mpa-compat';
 import { useAuthStore, useProjectStore } from '@stores';
 
 const router = useRouter();
@@ -223,12 +234,20 @@ const storageUsed = computed(() => {
   return authStore.user?.usage?.storage || 0;
 });
 
+const totalRenders = computed(() => (
+  projectStore.projects || []
+).reduce((sum, project) => sum + (project.renders?.length || 0), 0));
+
 onMounted(() => {
   projectStore.fetchProjects();
 });
 
 const openProject = (id: string) => {
   router.push(`/editor/${id}`);
+};
+
+const getProjectPreview = (project: any) => {
+  return project.renders?.[0]?.thumbnail || project.renders?.[0]?.url || project.thumbnail || '';
 };
 
 const duplicateProject = async (id: string) => {
@@ -321,13 +340,13 @@ const logout = () => {
 }
 
 .plan-badge.pro {
-  background: #fef3c7;
-  color: #d97706;
+  background: var(--bg-soft);
+  color: var(--text-secondary);
 }
 
 .plan-badge.business {
-  background: #dbeafe;
-  color: #2563eb;
+  background: var(--dark);
+  color: var(--bg);
 }
 
 .sidebar-nav {
@@ -451,13 +470,13 @@ const logout = () => {
 }
 
 .stat-icon.export {
-  background: #d1fae5;
-  color: #059669;
+  background: #f5f5f5;
+  color: #737373;
 }
 
 .stat-icon.storage {
-  background: #fef3c7;
-  color: #d97706;
+  background: #f5f5f5;
+  color: #737373;
 }
 
 .stat-info {
@@ -638,9 +657,28 @@ const logout = () => {
   margin-bottom: 8px;
 }
 
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .project-date {
   font-size: 12px;
   color: var(--text-muted);
+}
+
+.project-render-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @media (max-width: 1024px) {

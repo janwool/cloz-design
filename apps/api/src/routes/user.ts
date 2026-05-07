@@ -2,7 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { User } from '../models/User';
 import { AppError } from '../middleware/errorHandler';
-import { authenticate, AuthRequest } from '../middleware/auth';
+import { authenticate, auth, adminOnly, AuthRequest } from '../middleware/auth';
 
 const router = Router();
 

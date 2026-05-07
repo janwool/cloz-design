@@ -64,6 +64,15 @@ export const requireEmailVerified = (req: AuthRequest, res: Response, next: Next
   next();
 };
 
+export const auth = authenticate;
+
+export const adminOnly = (req: AuthRequest, res: Response, next: NextFunction) => {
+  if (!req.user?.role || req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Admin access required.' });
+  }
+  next();
+};
+
 export const requireSubscription = (...plans: string[]) => {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!plans.includes(req.user?.subscription?.plan)) {

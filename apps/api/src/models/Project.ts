@@ -1,12 +1,11 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
-export interface ILayer {
-  id: string;
+export interface IDesignItem {
+  uuid: string;
   name: string;
-  type: 'pattern' | 'color' | 'text' | 'image';
-  visible: boolean;
-  opacity: number;
-  blendMode: string;
+  component: string;
+  clip?: any;
+  style: Record<string, any>;
   data: any;
 }
 
@@ -18,6 +17,19 @@ export interface IVersion {
   createdAt: Date;
 }
 
+export interface IRenderAsset {
+  id: string;
+  url: string;
+  thumbnail?: string;
+  format: string;
+  width: number;
+  height: number;
+  fileSize?: number;
+  view?: string;
+  background?: string;
+  createdAt: Date;
+}
+
 export interface IProject extends Document {
   userId: mongoose.Types.ObjectId;
   templateId: mongoose.Types.ObjectId;
@@ -25,17 +37,16 @@ export interface IProject extends Document {
   description?: string;
   thumbnail?: string;
   design: {
+    designs: IDesignItem[];
     colors: {
       primary?: string;
       secondary?: string;
       accent?: string;
     };
-    patterns: any[];
-    textElements: any[];
-    layers: ILayer[];
     materialAssignments: Map<string, string>;
   };
   versions: IVersion[];
+  renders: IRenderAsset[];
   isArchived: boolean;
   folderId?: string;
   tags: string[];
@@ -44,13 +55,12 @@ export interface IProject extends Document {
   updatedAt: Date;
 }
 
-const LayerSchema = new Schema<ILayer>({
-  id: { type: String, required: true },
+const DesignItemSchema = new Schema<IDesignItem>({
+  uuid: { type: String, required: true },
   name: { type: String, required: true },
-  type: { type: String, enum: ['pattern', 'color', 'text', 'image'], required: true },
-  visible: { type: Boolean, default: true },
-  opacity: { type: Number, default: 1, min: 0, max: 1 },
-  blendMode: { type: String, default: 'normal' },
+  component: { type: String, required: true },
+  clip: { type: Schema.Types.Mixed },
+  style: { type: Schema.Types.Mixed, default: {} },
   data: { type: Schema.Types.Mixed }
 });
 
@@ -62,6 +72,19 @@ const VersionSchema = new Schema<IVersion>({
   createdAt: { type: Date, default: Date.now }
 });
 
+const RenderAssetSchema = new Schema<IRenderAsset>({
+  id: { type: String, required: true },
+  url: { type: String, required: true },
+  thumbnail: { type: String },
+  format: { type: String, required: true },
+  width: { type: Number, required: true },
+  height: { type: Number, required: true },
+  fileSize: { type: Number },
+  view: { type: String },
+  background: { type: String },
+  createdAt: { type: Date, default: Date.now }
+}, { _id: false });
+
 const ProjectSchema = new Schema<IProject>({
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
   templateId: { type: Schema.Types.ObjectId, ref: 'Template', required: true },
@@ -69,17 +92,16 @@ const ProjectSchema = new Schema<IProject>({
   description: { type: String },
   thumbnail: { type: String },
   design: {
+    designs: { type: [DesignItemSchema], default: [] },
     colors: {
       primary: { type: String },
       secondary: { type: String },
       accent: { type: String }
     },
-    patterns: { type: [Schema.Types.Mixed], default: [] },
-    textElements: { type: [Schema.Types.Mixed], default: [] },
-    layers: { type: [LayerSchema], default: [] },
     materialAssignments: { type: Map, of: String, default: {} }
   },
   versions: { type: [VersionSchema], default: [] },
+  renders: { type: [RenderAssetSchema], default: [] },
   isArchived: { type: Boolean, default: false },
   folderId: { type: String },
   tags: { type: [String], default: [] },

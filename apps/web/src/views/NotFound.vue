@@ -3,9 +3,9 @@
     <div class="content">
       <h1>404</h1>
       <p>Page not found</p>
-      <router-link to="/" class="btn-primary">
+      <a href="/" class="btn-primary">
         Go Home
-      </router-link>
+      </a>
     </div>
   </div>
 </template>

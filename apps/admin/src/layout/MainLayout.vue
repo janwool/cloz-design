@@ -17,6 +17,8 @@
         <el-sub-menu index="content">
           <template #title><el-icon><Collection /></el-icon><span>内容管理</span></template>
           <el-menu-item index="/templates">模板管理</el-menu-item>
+          <el-menu-item index="/model-projects">模型管理</el-menu-item>
+          <el-menu-item index="/categories">分类管理</el-menu-item>
           <el-menu-item index="/materials">材质库</el-menu-item>
         </el-sub-menu>
 

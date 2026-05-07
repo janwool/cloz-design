@@ -8,10 +8,12 @@ import { User } from '../models/User';
 import { Subscription } from '../models/Subscription';
 import { AppError } from '../middleware/errorHandler';
 import { authenticate, AuthRequest } from '../middleware/auth';
+import { ensureDefaultAdmin } from '../config/database';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 const JWT_EXPIRES_IN = '7d';
+const DEFAULT_ADMIN_EMAIL = (process.env.DEFAULT_ADMIN_EMAIL || 'admin@cloz.com').toLowerCase().trim();
 
 const generateToken = (userId: string) => {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
@@ -25,7 +27,7 @@ router.post('/register', async (req, res, next) => {
       throw new AppError('Email and password are required', 400);
     }
 
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: email.toLowerCase().trim() });
     if (existingUser) {
       throw new AppError('Email already registered', 409);
     }
@@ -34,7 +36,7 @@ router.post('/register', async (req, res, next) => {
     const verificationToken = crypto.randomBytes(32).toString('hex');
 
     const user = await User.create({
-      email,
+      email: email.toLowerCase().trim(),
       passwordHash,
       profile: { firstName, lastName },
       security: {
@@ -43,11 +45,19 @@ router.post('/register', async (req, res, next) => {
       }
     });
 
-    await Subscription.create({
-      userId: user._id,
-      plan: 'free',
-      status: 'active'
-    });
+    try {
+      await Subscription.create({
+        userId: user._id,
+        plan: 'free',
+        status: 'active'
+      });
+    } catch (subError: any) {
+      await User.deleteOne({ _id: user._id });
+      if (subError.code === 11000) {
+        throw new AppError('Registration failed. Please try again.', 409);
+      }
+      throw subError;
+    }
 
     const token = generateToken(user._id.toString());
 
@@ -57,6 +67,7 @@ router.post('/register', async (req, res, next) => {
       user: {
         id: user._id,
         email: user.email,
+        role: user.role,
         profile: user.profile,
         subscription: user.subscription,
         security: {
@@ -64,7 +75,10 @@ router.post('/register', async (req, res, next) => {
         }
       }
     });
-  } catch (error) {
+  } catch (error: any) {
+    if (error.code === 11000) {
+      return next(new AppError('Email already registered', 409));
+    }
     next(error);
   }
 });
@@ -77,7 +91,11 @@ router.post('/login', async (req, res, next) => {
       throw new AppError('Email and password are required', 400);
     }
 
-    const user = await User.findOne({ email });
+    const normalizedEmail = email.toLowerCase().trim();
+    if (normalizedEmail === DEFAULT_ADMIN_EMAIL) {
+      await ensureDefaultAdmin();
+    }
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       throw new AppError('Invalid credentials', 401);
     }
@@ -114,6 +132,7 @@ router.post('/login', async (req, res, next) => {
       user: {
         id: user._id,
         email: user.email,
+        role: user.role,
         profile: user.profile,
         subscription: user.subscription,
         security: {
@@ -247,6 +266,7 @@ router.get('/me', authenticate, async (req: AuthRequest, res) => {
     user: {
       id: req.user._id,
       email: req.user.email,
+      role: req.user.role,
       profile: req.user.profile,
       subscription: req.user.subscription,
       usage: req.user.usage,

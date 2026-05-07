@@ -1,0 +1,101 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: cloz-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    networks:
+      - cloz-network
+
+  mongodb:
+    image: mongo:7-jammy
+    container_name: cloz-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: cloz_design
+    volumes:
+      - mongodb_data:/data/db
+      - ./docker/mongodb/init.js:/docker-entrypoint-initdb.d/init.js:ro
+    networks:
+      - cloz-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: cloz-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - cloz-network
+
+  api:
+    image: cloz-api:prod
+    container_name: cloz-api
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/cloz_design?authSource=admin
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      STORAGE_DRIVER: s3
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-536870912}
+      UPLOAD_DIR: /app/uploads
+      AWS_REGION: ${AWS_REGION}
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_S3_ENDPOINT: ${AWS_S3_ENDPOINT:-}
+      AWS_S3_PUBLIC_BASE_URL: ${AWS_S3_PUBLIC_BASE_URL:-}
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - cloz-network
+
+  web:
+    image: cloz-web:prod
+    container_name: cloz-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - cloz-network
+
+  admin:
+    image: cloz-admin:prod
+    container_name: cloz-admin
+    restart: unless-stopped
+    ports:
+      - "3002:80"
+    depends_on:
+      - api
+    networks:
+      - cloz-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  cloz-network:
+    driver: bridge

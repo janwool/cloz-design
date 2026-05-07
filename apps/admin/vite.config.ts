@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
 
+const apiTarget = process.env.VITE_API_TARGET || 'http://localhost:5002';
+
 export default defineConfig({
   plugins: [vue()],
   resolve: {
@@ -11,9 +13,14 @@ export default defineConfig({
   },
   server: {
     port: 3002,
+    host: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: apiTarget,
+        changeOrigin: true,
+      },
+      '/uploads': {
+        target: apiTarget,
         changeOrigin: true,
       },
     },

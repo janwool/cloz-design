@@ -19,9 +19,39 @@ services:
       - ./apps/web/src:/app/src:ro
       - ./apps/web/public:/app/public:ro
       - ./apps/web/index.html:/app/index.html:ro
+      - ./apps/web/auth:/app/auth:ro
+      - ./apps/web/blog:/app/blog:ro
+      - ./apps/web/dashboard:/app/dashboard:ro
+      - ./apps/web/editor:/app/editor:ro
+      - ./apps/web/fashion-models:/app/fashion-models:ro
+      - ./apps/web/mockups:/app/mockups:ro
+      - ./apps/web/pricing:/app/pricing:ro
+      - ./apps/web/renders:/app/renders:ro
+      - ./apps/web/resources:/app/resources:ro
+      - ./apps/web/settings:/app/settings:ro
+      - ./apps/web/share:/app/share:ro
+      - ./apps/web/t-shirt-mockup:/app/t-shirt-mockup:ro
+      - ./apps/web/try-on:/app/try-on:ro
       - ./apps/web/package.json:/app/package.json:ro
+      - ./apps/web/vite.config.ts:/app/vite.config.ts:ro
     environment:
       NODE_ENV: development
+      VITE_API_TARGET: http://api:5000
     command: yarn dev --host
     ports:
       - "3000:3000"
+
+  admin:
+    build:
+      target: builder
+    volumes:
+      - ./apps/admin/src:/app/src:ro
+      - ./apps/admin/index.html:/app/index.html:ro
+      - ./apps/admin/package.json:/app/package.json:ro
+      - ./apps/admin/vite.config.ts:/app/vite.config.ts:ro
+    environment:
+      NODE_ENV: development
+      VITE_API_TARGET: http://api:5000
+    command: sh -c "yarn install --check-files && yarn dev --host"
+    ports:
+      - "3002:3002"

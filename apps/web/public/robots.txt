@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /editor
+Disallow: /share
+
+Sitemap: https://www.cloz-design.com/sitemap.xml

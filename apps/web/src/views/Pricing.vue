@@ -1,25 +1,16 @@
 <template>
   <div class="pricing-page">
-    <nav class="nav">
-      <div class="nav-inner">
-        <router-link to="/" class="nav-logo">
-          Cloz<span class="dot"></span>
-        </router-link>
-        <ul class="nav-links">
-          <li><router-link to="/templates">Templates</router-link></li>
-          <li><router-link to="/pricing" class="active">Pricing</router-link></li>
-        </ul>
-        <div class="nav-actions">
-          <template v-if="authStore.isAuthenticated">
-            <router-link to="/dashboard" class="btn-ghost">Dashboard</router-link>
-          </template>
-          <template v-else>
-            <router-link to="/auth" class="btn-ghost">Log In</router-link>
-            <router-link to="/auth?signup=true" class="btn-primary">Get Started</router-link>
-          </template>
-        </div>
-      </div>
-    </nav>
+    <PublicHeader>
+      <template #actions>
+        <template v-if="authStore.isAuthenticated">
+          <a href="/dashboard" class="btn-ghost">Dashboard</a>
+        </template>
+        <template v-else>
+          <a href="/auth" class="btn-ghost">Log In</a>
+          <a href="/auth?signup=true" class="btn-primary">Get Started</a>
+        </template>
+      </template>
+    </PublicHeader>
 
     <main class="main">
       <div class="container">
@@ -55,13 +46,13 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                3 Projects
+                Unlimited Projects
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                Basic Templates
+                Basic Mockups
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -104,7 +95,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
-                All Templates
+                All Mockups
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -179,12 +170,16 @@
         </div>
       </div>
     </main>
+
+    <PublicFooter />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter } from '@/router/mpa-compat';
+import PublicFooter from '@components/PublicFooter.vue';
+import PublicHeader from '@components/PublicHeader.vue';
 import { useAuthStore } from '@stores';
 
 const router = useRouter();
@@ -217,70 +212,6 @@ const selectPlan = (plan: string) => {
 .pricing-page {
   min-height: 100vh;
   background: var(--bg);
-}
-
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--nav-height);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-light);
-  z-index: 1000;
-}
-
-.nav-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 32px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--dark);
-}
-
-.nav-logo .dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 14.5px;
-  font-weight: 450;
-  color: var(--text-secondary);
-  transition: color 0.2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .main {

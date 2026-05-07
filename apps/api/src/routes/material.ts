@@ -1,9 +1,61 @@
 import { Router } from 'express';
 import { Material } from '../models/Material';
 import { AppError } from '../middleware/errorHandler';
-import { authenticate, optionalAuth, AuthRequest } from '../middleware/auth';
+import { authenticate, optionalAuth, AuthRequest, adminOnly } from '../middleware/auth';
 
 const router = Router();
+
+const clampNumber = (value: unknown, fallback: number, min: number, max: number) => {
+  const next = Number(value);
+  if (!Number.isFinite(next)) return fallback;
+  return Math.min(max, Math.max(min, next));
+};
+
+const buildMaterialPayload = (body: Record<string, any>) => {
+  const textureMaps = {
+    DIFF: body?.textureMaps?.DIFF || body?.textureMaps?.diff || '',
+    BUMP: body?.textureMaps?.BUMP || body?.textureMaps?.bump || '',
+    NM: body?.textureMaps?.NM || body?.textureMaps?.nm || '',
+    SPEC: body?.textureMaps?.SPEC || body?.textureMaps?.spec || ''
+  };
+  const inputProperties = body?.properties || {};
+  const transparency = clampNumber(inputProperties.transparency, 0, 0, 1);
+  const opacity = clampNumber(inputProperties.opacity, 1 - transparency, 0, 1);
+  const properties = {
+    baseColor: String(inputProperties.baseColor || '#ffffff').trim() || '#ffffff',
+    roughness: clampNumber(inputProperties.roughness, 0.82, 0, 1),
+    metalness: clampNumber(inputProperties.metalness ?? inputProperties.metallic, 0, 0, 1),
+    specularIntensity: clampNumber(inputProperties.specularIntensity, 0.22, 0, 1),
+    drape: clampNumber(inputProperties.drape, 0.5, 0, 1),
+    sheen: clampNumber(inputProperties.sheen, 0.5, 0, 1),
+    sheenRoughness: clampNumber(inputProperties.sheenRoughness, 0.72, 0, 1),
+    thickness: clampNumber(inputProperties.thickness, 0.5, 0, 1),
+    stretch: clampNumber(inputProperties.stretch, 0, 0, 1),
+    transparency,
+    opacity,
+    clearcoat: clampNumber(inputProperties.clearcoat, 0, 0, 1),
+    clearcoatRoughness: clampNumber(inputProperties.clearcoatRoughness, 0.45, 0, 1),
+    normalScale: clampNumber(inputProperties.normalScale, 0.25, 0, 3),
+    bumpScale: clampNumber(inputProperties.bumpScale, 0.025, 0, 3),
+    displacementScale: clampNumber(inputProperties.displacementScale, 0, 0, 3),
+    aoIntensity: clampNumber(inputProperties.aoIntensity, 0.55, 0, 3),
+    transmission: clampNumber(inputProperties.transmission, 0, 0, 1),
+    envMapIntensity: clampNumber(inputProperties.envMapIntensity, 1, 0, 3)
+  };
+
+  return {
+    ...body,
+    textureMaps,
+    properties,
+    pbrMaps: {
+      ...(body?.pbrMaps || {}),
+      albedo: textureMaps.DIFF || '',
+      normal: textureMaps.NM || '',
+      roughness: textureMaps.SPEC || '',
+      displacement: textureMaps.BUMP || ''
+    }
+  };
+};
 
 router.get('/', optionalAuth, async (req: AuthRequest, res, next) => {
   try {
@@ -26,11 +78,6 @@ router.get('/', optionalAuth, async (req: AuthRequest, res, next) => {
         { name: { $regex: search, $options: 'i' } },
         { tags: { $in: [new RegExp(search as string, 'i')] } }
       ];
-    }
-
-    const userPlan = req.user?.subscription?.plan || 'free';
-    if (userPlan === 'free') {
-      query.isPro = false;
     }
 
     const sortOptions: any = {};
@@ -80,9 +127,31 @@ router.get('/:id', optionalAuth, async (req: AuthRequest, res, next) => {
       throw new AppError('Material not found', 404);
     }
 
-    const userPlan = req.user?.subscription?.plan || 'free';
-    if (material.isPro && userPlan === 'free') {
-      throw new AppError('This material requires a Pro subscription', 403);
+    res.json({ material });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/', authenticate, adminOnly, async (req: AuthRequest, res, next) => {
+  try {
+    const material = await Material.create(buildMaterialPayload(req.body));
+    res.status(201).json({ material });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.patch('/:id', authenticate, adminOnly, async (req: AuthRequest, res, next) => {
+  try {
+    const material = await Material.findByIdAndUpdate(
+      req.params.id,
+      buildMaterialPayload(req.body),
+      { new: true, runValidators: true }
+    ).select('-__v');
+
+    if (!material) {
+      throw new AppError('Material not found', 404);
     }
 
     res.json({ material });
@@ -91,14 +160,13 @@ router.get('/:id', optionalAuth, async (req: AuthRequest, res, next) => {
   }
 });
 
-router.post('/', authenticate, async (req: AuthRequest, res, next) => {
+router.delete('/:id', authenticate, adminOnly, async (req: AuthRequest, res, next) => {
   try {
-    if (req.user.subscription.plan !== 'business') {
-      throw new AppError('Only business users can create materials', 403);
+    const material = await Material.findByIdAndDelete(req.params.id);
+    if (!material) {
+      throw new AppError('Material not found', 404);
     }
-
-    const material = await Material.create(req.body);
-    res.status(201).json({ material });
+    res.json({ success: true });
   } catch (error) {
     next(error);
   }

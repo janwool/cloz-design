@@ -33,3 +33,19 @@ db.projects.createIndex({ templateId: 1 });
 db.projects.createIndex({ status: 1 });
 
 print('Database initialization completed successfully!');
+
+// 创建默认 admin 用户
+// 密码: Admin123!  (bcrypt hash, cost=12)
+db.users.insertOne({
+  email: 'admin@cloz.com',
+  role: 'admin',
+  passwordHash: '$2a$12$Fyp4kgAtAcDbKT2ORWme4O/uoFxR85CLGCdabiHqWWYABR9Z46YWO',
+  profile: { firstName: 'Admin', lastName: '', avatar: null, company: null },
+  subscription: { plan: 'business', status: 'active' },
+  oauth: {},
+  security: { twoFactorEnabled: false, emailVerified: true },
+  usage: { projects: 0, exports: 0, storage: 0, lastResetDate: new Date() },
+  preferences: { language: 'zh', timezone: 'Asia/Shanghai', notifications: { email: true, marketing: false } },
+  createdAt: new Date(),
+  updatedAt: new Date()
+});

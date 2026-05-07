@@ -8,14 +8,21 @@ export const useAuthStore = defineStore('auth', () => {
   const adminInfo = ref<any>(null);
 
   const login = async (credentials: any) => {
-    const res: any = await authApi.login(credentials);
-    // 假设后端返回 { token: '...', user: {...} }
-    if (res.token) {
-      token.value = res.token;
-      adminInfo.value = res.user;
-      localStorage.setItem('admin_token', res.token);
-      router.push('/dashboard');
+    const res: any = await authApi.login({
+      ...credentials,
+      email: String(credentials?.email || '').trim().toLowerCase()
+    });
+    if (!res?.token || !res?.user) {
+      throw new Error('登录失败');
     }
+    if (res.user.role !== 'admin') {
+      throw new Error('Admin access required');
+    }
+
+    token.value = res.token;
+    adminInfo.value = res.user;
+    localStorage.setItem('admin_token', res.token);
+    router.push('/dashboard');
   };
 
   const logout = () => {

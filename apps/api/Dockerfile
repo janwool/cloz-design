@@ -12,18 +12,18 @@ RUN yarn install --frozen-lockfile
 # 复制源代码
 COPY . .
 
-# 构建应用
+# 生产阶段
+FROM builder AS production-build
 RUN yarn build
 
-# 生产阶段
 FROM node:20-alpine AS production
 
 WORKDIR /app
 
 # 复制构建产物和依赖
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
+COPY --from=production-build /app/dist ./dist
+COPY --from=production-build /app/node_modules ./node_modules
+COPY --from=production-build /app/package.json ./
 
 # 暴露端口
 EXPOSE 5000

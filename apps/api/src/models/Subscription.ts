@@ -47,7 +47,7 @@ const SubscriptionSchema = new Schema<ISubscription>({
     expYear: { type: Number }
   },
   usage: {
-    projects: { used: { type: Number, default: 0 }, limit: { type: Number, default: 3 } },
+    projects: { used: { type: Number, default: 0 }, limit: { type: Number, default: 0 } },
     exports: { used: { type: Number, default: 0 }, limit: { type: Number, default: 10 } },
     storage: { used: { type: Number, default: 0 }, limit: { type: Number, default: 100 } },
     aiGenerations: { used: { type: Number, default: 0 }, limit: { type: Number, default: 0 } }
@@ -56,7 +56,6 @@ const SubscriptionSchema = new Schema<ISubscription>({
   timestamps: true
 });
 
-SubscriptionSchema.index({ userId: 1 });
 SubscriptionSchema.index({ stripeCustomerId: 1 });
 SubscriptionSchema.index({ stripeSubscriptionId: 1 });
 SubscriptionSchema.index({ status: 1 });

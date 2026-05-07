@@ -24,7 +24,7 @@ router.get('/', authenticate, async (req: AuthRequest, res, next) => {
         plan: 'free',
         status: 'active',
         usage: {
-          projects: { used: 0, limit: 3 },
+          projects: { used: 0, limit: 0 },
           exports: { used: 0, limit: 10 },
           storage: { used: 0, limit: 100 },
           aiGenerations: { used: 0, limit: 0 }

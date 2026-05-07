@@ -27,7 +27,7 @@ request.interceptors.response.use(
     // 401 未授权处理
     if (error.response?.status === 401) {
       localStorage.removeItem('admin_token');
-      window.location.href = '/login';
+      // window.location.href = '/login';
     }
     return Promise.reject(error);
   }

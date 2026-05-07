@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 export interface IUser extends Document {
   email: string;
   passwordHash: string;
+  role: 'user' | 'admin';
   profile: {
     firstName: string;
     lastName: string;
@@ -58,6 +59,7 @@ const UserSchema = new Schema<IUser>({
     lowercase: true,
     trim: true
   },
+  role: { type: String, enum: ['user', 'admin'], default: 'user' },
   passwordHash: {
     type: String,
     required: function(this: IUser) {
@@ -126,7 +128,6 @@ UserSchema.methods.hashPassword = async function(password: string): Promise<stri
   return bcrypt.hash(password, 12);
 };
 
-UserSchema.index({ email: 1 });
 UserSchema.index({ 'oauth.google.id': 1 });
 UserSchema.index({ 'oauth.apple.id': 1 });
 UserSchema.index({ 'subscription.plan': 1 });
